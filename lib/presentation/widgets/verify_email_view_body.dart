@@ -1,5 +1,5 @@
-import 'package:e_commerce_app/presentation/cubit/verify_email_cubit/verify_email_cubit.dart';
-import 'package:e_commerce_app/presentation/screens/verify_email/verify_email_view.dart';
+import 'package:e_commerce_app/presentation/cubit/auth_cubit/auth_cubit.dart';
+import 'package:e_commerce_app/presentation/screens/verify_email_view.dart';
 import 'package:e_commerce_app/presentation/widgets/custom_button.dart';
 import 'package:e_commerce_app/presentation/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +57,7 @@ class VerifyEmail extends StatelessWidget {
                         ? null
                         : () {
                             if (_formKey.currentState!.validate()) {
-                              context.read<VerifyEmailCubit>().verifyEmail(
+                              context.read<AuthCubit>().verifyEmail(
                                 email: widget.email,
                                 otp: _codeController.text.trim(),
                               );
@@ -71,9 +71,7 @@ class VerifyEmail extends StatelessWidget {
                 Center(
                   child: TextButton(
                     onPressed: () {
-                      context.read<VerifyEmailCubit>().resendOtp(
-                        email: widget.email,
-                      );
+                      context.read<AuthCubit>().resendOtp(email: widget.email);
 
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(

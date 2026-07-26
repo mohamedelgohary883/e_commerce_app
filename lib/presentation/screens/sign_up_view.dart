@@ -1,6 +1,6 @@
-import 'package:e_commerce_app/app/service_locator/injection_container.dart';
-import 'package:e_commerce_app/presentation/cubit/sign_up_cubit/signup_cubit.dart';
-import 'package:e_commerce_app/presentation/screens/sign_up/widget/sign_up_view_body.dart';
+import 'package:e_commerce_app/injection_container.dart';
+import 'package:e_commerce_app/presentation/cubit/auth_cubit/auth_cubit.dart';
+import 'package:e_commerce_app/presentation/widgets/sign_up_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -31,10 +31,10 @@ class _SignUpViewState extends State<SignUpView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<SignupCubit>(),
-      child: BlocConsumer<SignupCubit, SignupState>(
+      create: (context) => getIt<AuthCubit>(),
+      child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state is SignupFailure) {
+          if (state is AuthFailure) {
             ScaffoldMessenger.of(
               context,
             ).showSnackBar(SnackBar(content: Text('signup failed')));
@@ -46,7 +46,7 @@ class _SignUpViewState extends State<SignUpView> {
           }
         },
         builder: (context, state) {
-          final isLoading = state is SignupLoading;
+          final isLoading = state is AuthLoading;
           return SignUpViewBody(
             formKey: _formKey,
             firstNameController: _firstNameController,

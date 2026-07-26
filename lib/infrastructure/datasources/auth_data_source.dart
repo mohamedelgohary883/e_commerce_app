@@ -30,16 +30,10 @@ class AuthDataSourceImpl implements AuthDataSource {
     try {
       final body = {"email": email, "password": password};
 
-      print("Login Request: $body");
-
       final response = await apiService.post("/auth/login", data: body);
-
-      print("Login Success: ${response.data}");
 
       return response.data as Map<String, dynamic>;
     } on DioException catch (e) {
-      print("Status: ${e.response?.statusCode}");
-      print("Response: ${e.response?.data}");
       rethrow;
     }
   }
@@ -63,8 +57,6 @@ class AuthDataSourceImpl implements AuthDataSource {
 
       return response.data as Map<String, dynamic>;
     } on DioException catch (e) {
-      print("Status Code: ${e.response?.statusCode}");
-      print("Response Data: ${e.response?.data}");
       rethrow;
     }
   }

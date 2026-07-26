@@ -1,6 +1,6 @@
-import 'package:e_commerce_app/app/service_locator/injection_container.dart';
-import 'package:e_commerce_app/presentation/cubit/verify_email_cubit/verify_email_cubit.dart';
-import 'package:e_commerce_app/presentation/screens/verify_email/widget/verify_email_view_body.dart';
+import 'package:e_commerce_app/injection_container.dart';
+import 'package:e_commerce_app/presentation/cubit/auth_cubit/auth_cubit.dart';
+import 'package:e_commerce_app/presentation/widgets/verify_email_view_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -27,10 +27,10 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<VerifyEmailCubit>(),
-      child: BlocConsumer<VerifyEmailCubit, VerifyEmailState>(
+      create: (context) => getIt<AuthCubit>(),
+      child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state is VerifyEmailFailure) {
+          if (state is AuthFailure) {
             ScaffoldMessenger.of(
               context,
             ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
@@ -43,7 +43,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
           }
         },
         builder: (context, state) {
-          final isLoading = state is VerifyEmailLoading;
+          final isLoading = state is AuthLoading;
           return VerifyEmail(
             formKey: _formKey,
             widget: widget,

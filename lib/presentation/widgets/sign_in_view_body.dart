@@ -1,5 +1,5 @@
 import 'package:e_commerce_app/core/constants/constant.dart';
-import 'package:e_commerce_app/presentation/cubit/login_cubit/login_cubit.dart';
+import 'package:e_commerce_app/presentation/cubit/auth_cubit/auth_cubit.dart';
 import 'package:e_commerce_app/presentation/widgets/custom_button.dart';
 import 'package:e_commerce_app/presentation/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
@@ -66,7 +66,7 @@ class SignInViewBody extends StatelessWidget {
                         ? null
                         : () {
                             if (_formKey.currentState!.validate()) {
-                              context.read<LoginCubit>().login(
+                              context.read<AuthCubit>().login(
                                 email: _emailController.text.trim(),
                                 password: _passwordController.text,
                               );

@@ -1,5 +1,5 @@
 import 'package:e_commerce_app/core/constants/constant.dart';
-import 'package:e_commerce_app/presentation/cubit/sign_up_cubit/signup_cubit.dart';
+import 'package:e_commerce_app/presentation/cubit/auth_cubit/auth_cubit.dart';
 import 'package:e_commerce_app/presentation/widgets/custom_button.dart';
 import 'package:e_commerce_app/presentation/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
@@ -125,7 +125,7 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
                         ? null
                         : () {
                             if (widget._formKey.currentState!.validate()) {
-                              context.read<SignupCubit>().signUp(
+                              context.read<AuthCubit>().signUp(
                                 firstName: widget._firstNameController.text
                                     .trim(),
                                 lastName: widget._lastNameController.text
