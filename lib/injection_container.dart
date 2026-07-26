@@ -21,11 +21,10 @@ Future<void> init() async {
 
   getIt.registerSingleton<ProductDataSource>(ProductDataSourceImpl(getIt()));
   getIt.registerSingleton<ProductRepo>(ProductRepoImpl(getIt()));
-  getIt.registerFactory<ProductCubit>(() => ProductCubit(getIt()));
+  getIt.registerSingleton<ProductCubit>(ProductCubit(getIt()));
   getIt.registerFactory<ProductDetailsCubit>(
-    () => ProductDetailsCubit(getIt()),
+    () => ProductDetailsCubit(getIt<ProductRepo>(), getIt<ProductCubit>()),
   );
-
   getIt.registerSingleton<AuthDataSource>(AuthDataSourceImpl(getIt()));
   getIt.registerSingleton<AuthRepo>(AuthRepoImpl(getIt()));
   getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt()));
