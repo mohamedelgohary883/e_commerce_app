@@ -9,12 +9,11 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> login({required String email, required String password}) async {
     emit(AuthLoading());
-    try {
-      final response = await authRepo.login(email: email, password: password);
-      emit(LoginSuccess(response));
-    } catch (e) {
-      emit(AuthFailure(e.toString()));
-    }
+    final result = await authRepo.login(email: email, password: password);
+    result.fold(
+      (failure) => emit(AuthFailure(failure.errMessage)),
+      (response) => emit(LoginSuccess(response)),
+    );
   }
 
   Future<void> signUp({
@@ -24,36 +23,33 @@ class AuthCubit extends Cubit<AuthState> {
     required String password,
   }) async {
     emit(AuthLoading());
-    try {
-      final response = await authRepo.signUp(
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
-        password: password,
-      );
-      emit(SignupSuccess(response));
-    } catch (e) {
-      emit(AuthFailure(e.toString()));
-    }
+    final result = await authRepo.signUp(
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      password: password,
+    );
+    result.fold(
+      (failure) => emit(AuthFailure(failure.errMessage)),
+      (response) => emit(SignupSuccess(response)),
+    );
   }
 
   Future<void> verifyEmail({required String email, required String otp}) async {
     emit(AuthLoading());
-    try {
-      await authRepo.verifyEmail(email: email, otp: otp);
-      emit(VerifyEmailSuccess());
-    } catch (e) {
-      emit(AuthFailure(e.toString()));
-    }
+    final result = await authRepo.verifyEmail(email: email, otp: otp);
+    result.fold(
+      (failure) => emit(AuthFailure(failure.errMessage)),
+      (_) => emit(VerifyEmailSuccess()),
+    );
   }
 
   Future<void> resendOtp({required String email}) async {
     emit(AuthLoading());
-    try {
-      await authRepo.resendOtp(email: email);
-      emit(ResendOtpSuccess());
-    } catch (e) {
-      emit(AuthFailure(e.toString()));
-    }
+    final result = await authRepo.resendOtp(email: email);
+    result.fold(
+      (failure) => emit(AuthFailure(failure.errMessage)),
+      (_) => emit(ResendOtpSuccess()),
+    );
   }
 }
