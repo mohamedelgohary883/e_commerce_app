@@ -1,5 +1,5 @@
 import 'package:e_commerce_app/app/routes/app_routing.dart';
-import 'package:e_commerce_app/app/service_locator/injection_container.dart';
+import 'package:e_commerce_app/injection_container.dart';
 import 'package:flutter/material.dart';
 
 void main() async {

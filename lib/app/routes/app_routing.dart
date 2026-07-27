@@ -1,19 +1,27 @@
-import 'package:e_commerce_app/app/service_locator/injection_container.dart';
+import 'package:e_commerce_app/injection_container.dart';
 import 'package:e_commerce_app/presentation/cubit/product_deatils_cubit/product_details_cubit.dart';
-import 'package:e_commerce_app/presentation/screens/cart/cart_view.dart';
-import 'package:e_commerce_app/presentation/screens/home/home_view.dart';
-import 'package:e_commerce_app/presentation/screens/main/main_view.dart';
-import 'package:e_commerce_app/presentation/screens/product/product_details_view.dart';
-import 'package:e_commerce_app/presentation/screens/setting/setting_view.dart';
-import 'package:e_commerce_app/presentation/screens/sign_in/sign_in_view.dart';
-import 'package:e_commerce_app/presentation/screens/sign_up/sign_up_view.dart';
-import 'package:e_commerce_app/presentation/screens/verify_email/verify_email_view.dart';
+import 'package:e_commerce_app/presentation/screens/cart_view.dart';
+import 'package:e_commerce_app/presentation/screens/home_view.dart';
+import 'package:e_commerce_app/presentation/screens/main_view.dart';
+import 'package:e_commerce_app/presentation/screens/on_boarding_view.dart';
+import 'package:e_commerce_app/presentation/screens/product_details_view.dart';
+import 'package:e_commerce_app/presentation/screens/setting_view.dart';
+import 'package:e_commerce_app/presentation/screens/sign_in_view.dart';
+import 'package:e_commerce_app/presentation/screens/sign_up_view.dart';
+import 'package:e_commerce_app/presentation/screens/splash_view.dart';
+import 'package:e_commerce_app/presentation/screens/verify_email_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
   static GoRouter router = GoRouter(
+    initialLocation: '/splash',
     routes: [
+      GoRoute(path: '/splash', builder: (context, state) => const SplashView()),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingView(),
+      ),
       GoRoute(
         path: '/',
         builder: (context, state) {

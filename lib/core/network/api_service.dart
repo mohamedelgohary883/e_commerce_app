@@ -7,8 +7,9 @@ class ApiService {
     dio.options.baseUrl = baseUrl;
   }
 
-  Future<Response> get(String path, {Map<String, dynamic>? queryParameters}) =>
-      dio.get(path, queryParameters: queryParameters);
+  Future<Response> get(String path, {Map<String, dynamic>? queryParameters}) {
+    return dio.get(path, queryParameters: queryParameters);
+  }
 
   Future<Response> post(String path, {dynamic data}) {
     return dio.post(path, data: data);

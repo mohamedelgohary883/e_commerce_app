@@ -1,3 +1,4 @@
+import 'package:e_commerce_app/core/local_storage/local_storage_service.dart';
 import 'package:e_commerce_app/domain/repo/auth_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -5,14 +6,21 @@ part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepo authRepo;
-  AuthCubit(this.authRepo) : super(AuthInitial());
+  final LocalStorageService localStorageService;
+  AuthCubit(this.authRepo, this.localStorageService) : super(AuthInitial());
 
   Future<void> login({required String email, required String password}) async {
     emit(AuthLoading());
     final result = await authRepo.login(email: email, password: password);
-    result.fold(
-      (failure) => emit(AuthFailure(failure.errMessage)),
-      (response) => emit(LoginSuccess(response)),
+    await result.fold(
+      (failure) async => emit(AuthFailure(failure.errMessage)),
+      (response) async {
+        final token = response['token'] as String?;
+        if (token != null && token.isNotEmpty) {
+          await localStorageService.saveToken(token);
+        }
+        emit(LoginSuccess(response));
+      },
     );
   }
 
@@ -51,5 +59,10 @@ class AuthCubit extends Cubit<AuthState> {
       (failure) => emit(AuthFailure(failure.errMessage)),
       (_) => emit(ResendOtpSuccess()),
     );
+  }
+
+  Future<void> logout() async {
+    await localStorageService.clearToken();
+    emit(AuthInitial());
   }
 }
