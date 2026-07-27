@@ -1,4 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:e_commerce_app/core/local_storage/local_storage_service.dart';
+import 'package:e_commerce_app/injection_container.dart';
 import 'package:e_commerce_app/presentation/cubit/category_cubit/category_cubit.dart';
 import 'package:e_commerce_app/presentation/cubit/product_cubit/product_cubit.dart';
 import 'package:e_commerce_app/presentation/widgets/product_item.dart';
@@ -22,6 +24,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
 
   @override
   Widget build(BuildContext context) {
+    final name = getIt<LocalStorageService>().getUserName();
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -32,11 +35,31 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Hello, ${name ?? 'User'} 👋',
+                    style: const TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
             child: SizedBox(
-              height: 104,
+              height: 124,
               child: BlocBuilder<CategoryCubit, CategoryState>(
                 builder: (context, state) {
+                  print("Category State: ${state.runtimeType}");
                   if (state is CategorySuccess) {
+                    print("Count = ${state.categories.length}");
                     if (state.categories.isEmpty) {
                       return const SizedBox.shrink();
                     }
@@ -44,30 +67,44 @@ class _HomeViewBodyState extends State<HomeViewBody> {
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
-                        vertical: 12,
+                        vertical: 8,
                       ),
                       itemCount: state.categories.length,
                       separatorBuilder: (_, _) => const SizedBox(width: 14),
                       itemBuilder: (context, index) {
                         final category = state.categories[index];
                         return SizedBox(
-                          width: 64,
+                          width: 72,
                           child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              ClipRRect(
-                                child: CachedNetworkImage(
-                                  width: 56,
-                                  height: 56,
-                                  fit: BoxFit.cover,
-                                  imageUrl: category.coverPictureUrl ?? '',
-                                  errorWidget: (context, url, error) =>
-                                      Container(
-                                        color: Colors.grey.shade200,
-                                        child: const Icon(
-                                          Icons.category_outlined,
-                                          size: 24,
+                              Container(
+                                width: 72,
+                                height: 72,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Colors.grey.shade300,
+                                  ),
+                                ),
+                                padding: const EdgeInsets.all(2),
+                                child: ClipOval(
+                                  child: CachedNetworkImage(
+                                    width: 64,
+                                    height: 64,
+                                    fit: BoxFit.cover,
+                                    imageUrl: category.coverPictureUrl ?? '',
+                                    placeholder: (context, url) =>
+                                        Container(color: Colors.grey.shade200),
+                                    errorWidget: (context, url, error) =>
+                                        Container(
+                                          color: Colors.grey.shade200,
+                                          child: const Icon(
+                                            Icons.category_outlined,
+                                            size: 24,
+                                          ),
                                         ),
-                                      ),
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -84,7 +121,8 @@ class _HomeViewBodyState extends State<HomeViewBody> {
                       },
                     );
                   } else if (state is CategoryFailure) {
-                    return SizedBox.shrink();
+                    print(state.errorMessage);
+                    return Center(child: Text(state.errorMessage));
                   }
                   return Center(child: CircularProgressIndicator());
                 },

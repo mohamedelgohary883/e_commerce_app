@@ -15,10 +15,21 @@ class AuthCubit extends Cubit<AuthState> {
     await result.fold(
       (failure) async => emit(AuthFailure(failure.errMessage)),
       (response) async {
-        final token = response['token'] as String?;
+        final payload = response['data'] is Map<String, dynamic>
+            ? response['data'] as Map<String, dynamic>
+            : response;
+
+        final token = payload['accessToken'] as String?;
         if (token != null && token.isNotEmpty) {
           await localStorageService.saveToken(token);
         }
+
+        final firstName = payload['firstName'] ?? payload['name'];
+        if (firstName is String && firstName.isNotEmpty) {
+          await localStorageService.saveUserName(firstName);
+        }
+        print('LOGIN RESPONSE: $response');
+        print('TOKEN SAVED: $token');
         emit(LoginSuccess(response));
       },
     );
@@ -37,9 +48,12 @@ class AuthCubit extends Cubit<AuthState> {
       email: email,
       password: password,
     );
-    result.fold(
-      (failure) => emit(AuthFailure(failure.errMessage)),
-      (response) => emit(SignupSuccess(response)),
+    await result.fold(
+      (failure) async => emit(AuthFailure(failure.errMessage)),
+      (response) async {
+        await localStorageService.saveUserName(firstName);
+        emit(SignupSuccess(response));
+      },
     );
   }
 

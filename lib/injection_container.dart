@@ -30,7 +30,24 @@ Future<void> init() async {
   );
 
   // Network
-  getIt.registerSingleton<Dio>(Dio());
+  final dio = Dio();
+
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) {
+        final token = getIt<LocalStorageService>().getToken();
+        print('REQUEST to ${options.path} | token: $token');
+
+        if (token != null && token.isNotEmpty) {
+          options.headers['Authorization'] = 'Bearer $token';
+        }
+
+        handler.next(options);
+      },
+    ),
+  );
+
+  getIt.registerSingleton<Dio>(dio);
   getIt.registerSingleton<ApiService>(ApiService(getIt(), baseUrl));
 
   // Products
