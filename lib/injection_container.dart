@@ -11,6 +11,7 @@ import 'package:e_commerce_app/infrastructure/repos/auth_repo_impl.dart';
 import 'package:e_commerce_app/infrastructure/repos/category_repo_impl.dart';
 import 'package:e_commerce_app/infrastructure/repos/product_repo_impl.dart';
 import 'package:e_commerce_app/presentation/cubit/auth_cubit/auth_cubit.dart';
+import 'package:e_commerce_app/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:e_commerce_app/presentation/cubit/category_cubit/category_cubit.dart';
 import 'package:e_commerce_app/presentation/cubit/product_cubit/product_cubit.dart';
 import 'package:e_commerce_app/presentation/cubit/product_deatils_cubit/product_details_cubit.dart';
@@ -69,4 +70,6 @@ Future<void> init() async {
   getIt.registerFactory<AuthCubit>(
     () => AuthCubit(getIt<AuthRepo>(), getIt<LocalStorageService>()),
   );
+  // Cart
+  getIt.registerSingleton<CartCubit>(CartCubit());
 }

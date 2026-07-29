@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/infrastructure/models/product_model.dart';
+import 'package:e_commerce_app/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductDetailsViewBody extends StatelessWidget {
   const ProductDetailsViewBody({super.key, required this.productModel});
@@ -65,6 +67,7 @@ class ProductDetailsViewBody extends StatelessWidget {
             width: double.infinity,
             child: ElevatedButton(
               onPressed: () {
+                context.read<CartCubit>().addToCart(productModel);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('this item added to cart')),
                 );
