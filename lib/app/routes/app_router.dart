@@ -1,8 +1,8 @@
-import 'package:e_commerce_app/injection_container.dart';
+import 'package:e_commerce_app/app/di/injection.dart';
+import 'package:e_commerce_app/app/routes/main_shell.dart';
 import 'package:e_commerce_app/presentation/cubit/product_deatils_cubit/product_details_cubit.dart';
 import 'package:e_commerce_app/presentation/screens/cart_view.dart';
 import 'package:e_commerce_app/presentation/screens/home_view.dart';
-import 'package:e_commerce_app/presentation/screens/main_view.dart';
 import 'package:e_commerce_app/presentation/screens/on_boarding_view.dart';
 import 'package:e_commerce_app/presentation/screens/product_details_view.dart';
 import 'package:e_commerce_app/presentation/screens/setting_view.dart';

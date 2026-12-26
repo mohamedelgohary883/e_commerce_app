@@ -1,5 +1,5 @@
-import 'package:e_commerce_app/core/local_storage/local_storage_service.dart';
-import 'package:e_commerce_app/injection_container.dart';
+import 'package:e_commerce_app/core/storage/local_storage_service.dart';
+import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

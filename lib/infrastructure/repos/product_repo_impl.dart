@@ -1,4 +1,4 @@
-import 'package:e_commerce_app/core/network/failure.dart';
+import 'package:e_commerce_app/core/errors/failure.dart';
 import 'package:e_commerce_app/domain/repo/product_repo.dart';
 import 'package:e_commerce_app/infrastructure/datasources/product_data_source.dart';
 import 'package:e_commerce_app/infrastructure/models/product_model.dart';

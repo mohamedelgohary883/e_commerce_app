@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:e_commerce_app/core/local_storage/local_storage_service.dart';
-import 'package:e_commerce_app/injection_container.dart';
+import 'package:e_commerce_app/core/storage/local_storage_service.dart';
+import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:e_commerce_app/presentation/cubit/category_cubit/category_cubit.dart';
 import 'package:e_commerce_app/presentation/cubit/product_cubit/product_cubit.dart';
 import 'package:e_commerce_app/presentation/widgets/product_item.dart';

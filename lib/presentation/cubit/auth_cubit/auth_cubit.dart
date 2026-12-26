@@ -1,4 +1,4 @@
-import 'package:e_commerce_app/core/local_storage/local_storage_service.dart';
+import 'package:e_commerce_app/core/storage/local_storage_service.dart';
 import 'package:e_commerce_app/domain/repo/auth_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

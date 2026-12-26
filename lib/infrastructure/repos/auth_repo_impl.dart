@@ -1,4 +1,4 @@
-import 'package:e_commerce_app/core/network/failure.dart';
+import 'package:e_commerce_app/core/errors/failure.dart';
 import 'package:e_commerce_app/domain/repo/auth_repo.dart';
 import 'package:e_commerce_app/infrastructure/datasources/auth_data_source.dart';
 import 'package:fpdart/fpdart.dart';

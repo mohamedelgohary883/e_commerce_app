@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:e_commerce_app/core/local_storage/local_storage_service.dart';
+import 'package:e_commerce_app/core/storage/local_storage_service.dart';
 import 'package:e_commerce_app/core/network/api_service.dart';
 import 'package:e_commerce_app/domain/repo/auth_repo.dart';
 import 'package:e_commerce_app/domain/repo/category_repo.dart';

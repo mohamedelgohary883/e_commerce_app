@@ -1,4 +1,4 @@
-import 'package:e_commerce_app/injection_container.dart';
+import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:e_commerce_app/presentation/cubit/auth_cubit/auth_cubit.dart';
 import 'package:e_commerce_app/presentation/widgets/sign_up_view_body.dart';
 import 'package:flutter/material.dart';

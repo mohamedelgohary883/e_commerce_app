@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:e_commerce_app/core/network/api_service.dart';
-import 'package:e_commerce_app/core/network/failure.dart';
+import 'package:e_commerce_app/core/errors/failure.dart';
 import 'package:fpdart/fpdart.dart';
 
 abstract class AuthDataSource {
