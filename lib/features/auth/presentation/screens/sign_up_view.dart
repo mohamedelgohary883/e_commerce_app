@@ -34,11 +34,7 @@ class _SignUpViewState extends State<SignUpView> {
       create: (context) => getIt<AuthCubit>(),
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state is AuthFailure) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text('signup failed')));
-          } else if (state is SignupSuccess) {
+          if (state is SignupSuccess) {
             context.push(
               '/verify_email_view',
               extra: _emailController.text.trim(),
@@ -47,6 +43,7 @@ class _SignUpViewState extends State<SignUpView> {
         },
         builder: (context, state) {
           final isLoading = state is AuthLoading;
+          final errorMessage = state is AuthFailure ? state.errorMessage : null;
           return SignUpViewBody(
             formKey: _formKey,
             firstNameController: _firstNameController,
@@ -54,6 +51,7 @@ class _SignUpViewState extends State<SignUpView> {
             emailController: _emailController,
             passwordController: _passwordController,
             isLoading: isLoading,
+            errorMessage: errorMessage,
           );
         },
       ),

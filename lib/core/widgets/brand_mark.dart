@@ -3,7 +3,7 @@ import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-/// Shopora brand mark: pine icon box with a shopping-bag glyph and wordmark.
+/// Shopora brand mark: pine icon box with a cream four-point sparkle and wordmark.
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.iconScale = 1});
 
@@ -26,10 +26,11 @@ class BrandMark extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadii.brandIcon * iconScale),
           ),
           alignment: Alignment.center,
-          child: Icon(
-            Icons.shopping_bag_outlined,
-            color: AppColors.brandIconGlyph,
-            size: glyphSize,
+          child: SizedBox.square(
+            dimension: glyphSize,
+            child: CustomPaint(
+              painter: _SparkleGlyphPainter(color: AppColors.brandIconGlyph),
+            ),
           ),
         ),
         SizedBox(width: AppSpacing.brandMarkGap * iconScale),
@@ -37,4 +38,37 @@ class BrandMark extends StatelessWidget {
       ],
     );
   }
+}
+
+class _SparkleGlyphPainter extends CustomPainter {
+  const _SparkleGlyphPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width;
+    final double h = size.height;
+    final double cx = w / 2;
+    final double cy = h / 2;
+
+    final path = Path()
+      ..moveTo(cx, 0)
+      ..quadraticBezierTo(cx, cy, w, cy)
+      ..quadraticBezierTo(cx, cy, cx, h)
+      ..quadraticBezierTo(cx, cy, 0, cy)
+      ..quadraticBezierTo(cx, cy, cx, 0)
+      ..close();
+
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..isAntiAlias = true,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SparkleGlyphPainter oldDelegate) =>
+      oldDelegate.color != color;
 }

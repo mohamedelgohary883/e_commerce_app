@@ -30,11 +30,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
       create: (context) => getIt<AuthCubit>(),
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state is AuthFailure) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
-          } else if (state is VerifyEmailSuccess) {
+          if (state is VerifyEmailSuccess) {
             context.go('/sign_in_view');
           } else if (state is ResendOtpSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -44,11 +40,13 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
         },
         builder: (context, state) {
           final isLoading = state is AuthLoading;
+          final errorMessage = state is AuthFailure ? state.errorMessage : null;
           return VerifyEmail(
             formKey: _formKey,
             widget: widget,
             codeController: _codeController,
             isLoading: isLoading,
+            errorMessage: errorMessage,
           );
         },
       ),

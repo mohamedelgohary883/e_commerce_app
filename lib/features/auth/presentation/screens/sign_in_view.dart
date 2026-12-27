@@ -30,21 +30,19 @@ class _SignInViewState extends State<SignInView> {
       create: (context) => getIt<AuthCubit>(),
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state is AuthFailure) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
-          } else if (state is LoginSuccess) {
+          if (state is LoginSuccess) {
             context.go('/home_view');
           }
         },
         builder: (context, state) {
           final isLoading = state is AuthLoading;
+          final errorMessage = state is AuthFailure ? state.errorMessage : null;
           return SignInViewBody(
             formKey: _formKey,
             emailController: _emailController,
             passwordController: _passwordController,
             isLoading: isLoading,
+            errorMessage: errorMessage,
           );
         },
       ),

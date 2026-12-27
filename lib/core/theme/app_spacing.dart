@@ -12,6 +12,7 @@ abstract final class AppSpacing {
   static const double inputHorizontalPadding = 14;
   static const double categoryChipHorizontalPadding = 16;
   static const double brandMarkGap = 10;
+  static const double buttonTrailingIconGap = 8;
   static const double welcomeImageTopGap = 16;
   static const double welcomeEyebrowTopGap = 20;
   static const double welcomeHeadingTopGap = 4;
@@ -19,6 +20,17 @@ abstract final class AppSpacing {
   static const double welcomeSubtitleBottomGap = 20;
   static const double splashTaglineTopGap = 16;
   static const double splashLoaderTopGap = 24;
+
+  // Auth screens.
+  static const double authHeaderTopGap = 24;
+  static const double authHeaderGap = 12;
+  static const double authBrandTopGap = 24;
+  static const double authBrandBottomGap = 24;
+  static const double authSubtitleBottomGap = 16;
+  static const double authErrorGap = 12;
+  static const double authSubmitTopGap = 8;
+  static const double authFooterTopGap = 20;
+  static const double authFooterGap = 6;
 }
 
 /// Shopora design-system corner-radius tokens.
@@ -46,6 +58,7 @@ abstract final class AppSizes {
   static const double screenHeaderMinHeight = 56;
   static const double buttonMinHeight = 48;
   static const double inputMinHeight = 48;
+  static const double authBackButtonSize = 44;
   static const double categoryChipHeight = 44;
   static const double iconTouchTarget = 44;
   static const double visualChip = 32;
