@@ -1,5 +1,9 @@
-import 'package:e_commerce_app/core/storage/local_storage_service.dart';
 import 'package:e_commerce_app/app/di/injection.dart';
+import 'package:e_commerce_app/core/storage/local_storage_service.dart';
+import 'package:e_commerce_app/core/theme/app_colors.dart';
+import 'package:e_commerce_app/core/theme/app_spacing.dart';
+import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/widgets/brand_mark.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -39,15 +43,35 @@ class _SplashViewState extends State<SplashView> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            FlutterLogo(size: 96),
-            SizedBox(height: 24),
-            CircularProgressIndicator(),
-          ],
+    return Scaffold(
+      backgroundColor: AppColors.ivory,
+      body: SafeArea(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.pageHorizontal,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const BrandMark(iconScale: 2),
+                const SizedBox(height: AppSpacing.splashTaglineTopGap),
+                Text(
+                  'Accessories to make your own.',
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.muted,
+                ),
+                const SizedBox(height: AppSpacing.splashLoaderTopGap),
+                const SizedBox.square(
+                  dimension: AppSizes.loadingIndicatorSize,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: AppColors.emerald,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -11,6 +11,14 @@ abstract final class AppSpacing {
   static const double labelToInputGap = 6;
   static const double inputHorizontalPadding = 14;
   static const double categoryChipHorizontalPadding = 16;
+  static const double brandMarkGap = 10;
+  static const double welcomeImageTopGap = 16;
+  static const double welcomeEyebrowTopGap = 20;
+  static const double welcomeHeadingTopGap = 4;
+  static const double welcomeSubtitleTopGap = 12;
+  static const double welcomeSubtitleBottomGap = 20;
+  static const double splashTaglineTopGap = 16;
+  static const double splashLoaderTopGap = 24;
 }
 
 /// Shopora design-system corner-radius tokens.
@@ -47,4 +55,6 @@ abstract final class AppSizes {
   static const double bottomNavItemMinHeight = 51;
   static const double bottomNavActivePillWidth = 44;
   static const double bottomNavActivePillHeight = 26;
+  static const double textButtonTarget = 48;
+  static const double loadingIndicatorSize = 20;
 }
