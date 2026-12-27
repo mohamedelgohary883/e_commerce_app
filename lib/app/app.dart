@@ -1,5 +1,6 @@
 import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:e_commerce_app/app/routes/app_router.dart';
+import 'package:e_commerce_app/core/theme/app_theme.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +15,7 @@ class ECommerceApp extends StatelessWidget {
       child: MaterialApp.router(
         routerConfig: AppRouter.router,
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(brightness: Brightness.light),
+        theme: AppTheme.light,
       ),
     );
   }

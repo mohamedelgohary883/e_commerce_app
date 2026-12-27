@@ -30,7 +30,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       keyboardType: widget.keyboardType,
       controller: widget._controller,
       decoration: InputDecoration(
-        labelText: widget.text,
+        hintText: widget.text,
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: Icon(
@@ -43,7 +43,6 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                 },
               )
             : null,
-        border: OutlineInputBorder(),
       ),
       validator: widget.validator,
     );

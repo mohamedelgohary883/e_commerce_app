@@ -1,0 +1,50 @@
+/// Shopora design-system spacing tokens.
+abstract final class AppSpacing {
+  static const double pageHorizontal = 20;
+  static const double pageBottom = 16;
+  static const double productGridGap = 12;
+  static const double cartListGap = 10;
+  static const double cartItemPadding = 10;
+  static const double summaryCardPadding = 16;
+  static const double summaryRowGap = 12;
+  static const double formFieldGap = 16;
+  static const double labelToInputGap = 6;
+  static const double inputHorizontalPadding = 14;
+  static const double categoryChipHorizontalPadding = 16;
+}
+
+/// Shopora design-system corner-radius tokens.
+abstract final class AppRadii {
+  static const double button = 12;
+  static const double input = 12;
+  static const double quantity = 12;
+  static const double card = 16;
+  static const double summary = 16;
+  static const double profile = 16;
+  static const double cartThumbnail = 12;
+  static const double welcomeImage = 22;
+  static const double productDetailImage = 22;
+  static const double addButton = 10;
+  static const double brandIcon = 10;
+  static const double bottomNavItem = 8;
+
+  /// Chips, pills, and badges use a full (stadium) radius.
+  static const double pill = 999;
+}
+
+/// Shopora design-system component-size tokens.
+abstract final class AppSizes {
+  static const double borderWidth = 1;
+  static const double screenHeaderMinHeight = 56;
+  static const double buttonMinHeight = 48;
+  static const double inputMinHeight = 48;
+  static const double categoryChipHeight = 44;
+  static const double iconTouchTarget = 44;
+  static const double visualChip = 32;
+  static const double brandIconBox = 32;
+  static const double cartThumbnail = 66;
+  static const double badgeMinSize = 18;
+  static const double bottomNavItemMinHeight = 51;
+  static const double bottomNavActivePillWidth = 44;
+  static const double bottomNavActivePillHeight = 26;
+}
