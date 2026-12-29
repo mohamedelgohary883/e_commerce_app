@@ -1,8 +1,17 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:e_commerce_app/core/storage/local_storage_service.dart';
 import 'package:e_commerce_app/app/di/injection.dart';
+import 'package:e_commerce_app/core/storage/local_storage_service.dart';
+import 'package:e_commerce_app/core/theme/app_colors.dart';
+import 'package:e_commerce_app/core/theme/app_spacing.dart';
+import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/category_cubit/category_cubit.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_banner.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_category_chips.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_header.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_product_states.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_search_bar.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_section_header.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/product_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +24,8 @@ class HomeViewBody extends StatefulWidget {
 }
 
 class _HomeViewBodyState extends State<HomeViewBody> {
+  final GlobalKey _sectionKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -22,150 +33,163 @@ class _HomeViewBodyState extends State<HomeViewBody> {
     context.read<CategoryCubit>().getCategories();
   }
 
+  void _scrollToCollection() {
+    final BuildContext? sectionContext = _sectionKey.currentContext;
+    if (sectionContext == null) return;
+    Scrollable.ensureVisible(
+      sectionContext,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
+      alignment: 0.05,
+    );
+  }
+
+  String _greeting() {
+    final String? name = getIt<LocalStorageService>().getUserName()?.trim();
+    if (name == null || name.isEmpty) return 'Hello.';
+    return 'Hello, $name.';
+  }
+
+  String _piecesLabel(int count) => '$count ${count == 1 ? 'piece' : 'pieces'}';
+
   @override
   Widget build(BuildContext context) {
-    final name = getIt<LocalStorageService>().getUserName();
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Shop',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-        ),
-      ),
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Hello, ${name ?? 'User'} 👋',
-                    style: const TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
+      backgroundColor: AppColors.ivory,
+      body: SafeArea(
+        bottom: false,
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.pageHorizontal,
+                  AppSpacing.homeHeaderTopGap,
+                  AppSpacing.pageHorizontal,
+                  0,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const HomeHeader(),
+                    const SizedBox(height: AppSpacing.homeGreetingTopGap),
+                    Text(_greeting(), style: AppTextStyles.homeGreeting),
+                    Text(
+                      'Considered accessories for every day.',
+                      style: AppTextStyles.muted,
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                ],
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 124,
-              child: BlocBuilder<CategoryCubit, CategoryState>(
-                builder: (context, state) {
-                  print("Category State: ${state.runtimeType}");
-                  if (state is CategorySuccess) {
-                    print("Count = ${state.categories.length}");
-                    if (state.categories.isEmpty) {
-                      return const SizedBox.shrink();
-                    }
-                    return ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 8,
-                      ),
-                      itemCount: state.categories.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 14),
-                      itemBuilder: (context, index) {
-                        final category = state.categories[index];
-                        return SizedBox(
-                          width: 72,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 72,
-                                height: 72,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: Colors.grey.shade300,
-                                  ),
-                                ),
-                                padding: const EdgeInsets.all(2),
-                                child: ClipOval(
-                                  child: CachedNetworkImage(
-                                    width: 64,
-                                    height: 64,
-                                    fit: BoxFit.cover,
-                                    imageUrl: category.coverPictureUrl ?? '',
-                                    placeholder: (context, url) =>
-                                        Container(color: Colors.grey.shade200),
-                                    errorWidget: (context, url, error) =>
-                                        Container(
-                                          color: Colors.grey.shade200,
-                                          child: const Icon(
-                                            Icons.category_outlined,
-                                            size: 24,
-                                          ),
-                                        ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                category.name ?? '',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ],
-                          ),
+                    const SizedBox(height: AppSpacing.homeSearchTopGap),
+                    const HomeSearchBar(),
+                    const SizedBox(height: AppSpacing.homeChipsTopGap),
+                    BlocBuilder<CategoryCubit, CategoryState>(
+                      builder: (context, state) {
+                        print("Category State: ${state.runtimeType}");
+                        if (state is CategorySuccess) {
+                          print("Count = ${state.categories.length}");
+                          final List<String> names = state.categories
+                              .map((category) => category.name?.trim() ?? '')
+                              .where((name) => name.isNotEmpty)
+                              .toList(growable: false);
+                          return HomeCategoryChips(categories: names);
+                        }
+                        if (state is CategoryFailure) {
+                          print(state.errorMessage);
+                        }
+                        return const HomeCategoryChips();
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.homeBannerTopGap),
+                    HomeBanner(onExplore: _scrollToCollection),
+                    const SizedBox(height: AppSpacing.homeSectionTopGap),
+                    BlocBuilder<ProductCubit, ProductState>(
+                      builder: (context, state) {
+                        final String? countLabel = state is ProductSuccess
+                            ? _piecesLabel(state.products.length)
+                            : null;
+                        return HomeSectionHeader(
+                          key: _sectionKey,
+                          countLabel: countLabel,
                         );
                       },
-                    );
-                  } else if (state is CategoryFailure) {
-                    print(state.errorMessage);
-                    return Center(child: Text(state.errorMessage));
-                  }
-                  return Center(child: CircularProgressIndicator());
-                },
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.only(
-              top: 0,
-              left: 16,
-              right: 16,
-              bottom: 16,
+            const SliverToBoxAdapter(
+              child: SizedBox(height: AppSpacing.homeGridTopGap),
             ),
-            sliver: BlocBuilder<ProductCubit, ProductState>(
+            BlocBuilder<ProductCubit, ProductState>(
               builder: (context, state) {
-                if (state is ProductSuccess) {
-                  return SliverGrid(
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          mainAxisSpacing: 16,
-                          crossAxisSpacing: 14,
-                          childAspectRatio: 0.68,
-                        ),
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) =>
-                          ProductItem(productModel: state.products[index]),
-                      childCount: state.products.length,
-                    ),
-                  );
-                } else if (state is ProductFailure) {
-                  return SliverFillRemaining(
-                    child: Center(child: Text(state.errorMessage)),
-                  );
-                } else {
-                  return const SliverFillRemaining(
-                    child: Center(child: CircularProgressIndicator()),
-                  );
+                if (state is ProductSuccess && state.products.isNotEmpty) {
+                  return _ProductGrid(products: state.products);
                 }
+                return SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.pageHorizontal,
+                    0,
+                    AppSpacing.pageHorizontal,
+                    AppSpacing.pageBottom,
+                  ),
+                  sliver: SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: switch (state) {
+                      ProductFailure(:final errorMessage) => HomeErrorState(
+                        message: errorMessage,
+                        onRetry: () =>
+                            context.read<ProductCubit>().getProducts(),
+                      ),
+                      ProductSuccess() => const HomeEmptyState(),
+                      _ => const HomeLoadingState(),
+                    },
+                  ),
+                );
               },
             ),
-          ),
-        ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ProductGrid extends StatelessWidget {
+  const _ProductGrid({required this.products});
+
+  final List<ProductModel> products;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.pageHorizontal,
+        0,
+        AppSpacing.pageHorizontal,
+        AppSpacing.pageBottom,
+      ),
+      sliver: SliverLayoutBuilder(
+        builder: (context, constraints) {
+          final double cardWidth =
+              (constraints.crossAxisExtent - AppSpacing.productGridGap) / 2;
+          final double cardHeight =
+              AppSizes.borderWidth * 2 +
+              (cardWidth - AppSizes.borderWidth * 2) /
+                  AppSizes.productImageAspectRatio +
+              AppSizes.productCardTextAreaHeight;
+
+          return SliverGrid(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: AppSpacing.productGridGap,
+              crossAxisSpacing: AppSpacing.productGridGap,
+              mainAxisExtent: cardHeight,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (context, index) => ProductItem(productModel: products[index]),
+              childCount: products.length,
+            ),
+          );
+        },
       ),
     );
   }

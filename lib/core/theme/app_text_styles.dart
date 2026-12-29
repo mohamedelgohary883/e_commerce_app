@@ -151,4 +151,49 @@ abstract final class AppTextStyles {
     letterSpacing: 1.44,
     fontWeight: FontWeight.w700,
   );
+
+  // Home.
+  static const TextStyle bannerEyebrow = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 11,
+    height: 1.4,
+    letterSpacing: 0.05,
+    fontWeight: FontWeight.w600,
+    color: AppColors.bannerAccent,
+  );
+  static const TextStyle bannerTitle = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 26,
+    height: 1.23,
+    fontWeight: FontWeight.w500,
+    color: AppColors.bannerText,
+  );
+  static const TextStyle bannerLink = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 13,
+    height: 1.5,
+    fontWeight: FontWeight.w600,
+    color: AppColors.bannerText,
+  );
+  static const TextStyle sectionHeading = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 24,
+    height: 1.3,
+    fontWeight: FontWeight.w500,
+    color: AppColors.ink,
+  );
+  static const TextStyle sectionCount = TextStyle(
+    fontFamily: fontFamilyBody,
+    fontSize: 13,
+    height: 1.5,
+    fontWeight: FontWeight.w400,
+    color: AppColors.muted,
+  );
+  static const TextStyle homeGreeting = TextStyle(
+    fontFamily: fontFamilyDisplay,
+    fontSize: 34,
+    height: 1.25,
+    fontWeight: FontWeight.w500,
+    color: AppColors.ink,
+  );
 }

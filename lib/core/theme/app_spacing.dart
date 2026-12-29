@@ -31,6 +31,29 @@ abstract final class AppSpacing {
   static const double authSubmitTopGap = 8;
   static const double authFooterTopGap = 20;
   static const double authFooterGap = 6;
+
+  // Home.
+  static const double homeHeaderTopGap = 12;
+  static const double homeGreetingTopGap = 19;
+  static const double homeSearchTopGap = 11;
+  static const double homeSearchHorizontalPadding = 10;
+  static const double homeSearchIconGap = 6;
+  static const double homeChipsTopGap = 16;
+  static const double homeChipGap = 8;
+  static const double homeBannerTopGap = 14;
+  static const double homeBannerPadding = 16;
+  static const double homeBannerBottomPadding = 10;
+  static const double homeBannerEyebrowGap = 6;
+  static const double homeBannerLinkTopGap = 2;
+  static const double homeBannerArrowGap = 4;
+  static const double homeBannerArrowBottomInset = 4.5;
+  static const double homeSectionTopGap = 20;
+  static const double homeGridTopGap = 12;
+  static const double homeStateGap = 8;
+  static const double homeStateActionGap = 16;
+  static const double productCardInset = 10;
+  static const double productCardAddGap = 6;
+  static const double productCardAddTargetInset = 3;
 }
 
 /// Shopora design-system corner-radius tokens.
@@ -59,10 +82,25 @@ abstract final class AppSizes {
   static const double buttonMinHeight = 48;
   static const double inputMinHeight = 48;
   static const double authBackButtonSize = 44;
-  static const double categoryChipHeight = 44;
+  static const double categoryChipHeight = 40;
   static const double iconTouchTarget = 44;
   static const double visualChip = 32;
   static const double brandIconBox = 32;
+  static const double searchIconSize = 28;
+  static const double profileIconSize = 33;
+  static const double bannerHeight = 134;
+  static const double bannerImageWidthFactor = 0.438;
+  static const double bannerImageFadeStop = 0.62;
+  static const double bannerArrowWidth = 15;
+  static const double bannerArrowHeight = 12;
+  static const double bannerArrowStrokeWidth = 1.8;
+  static const double bannerArrowHeadStartRatio = 0.62;
+  static const double productImageAspectRatio = 1.23;
+
+  /// Fits two 19.25dp product-name lines, a 21dp price line, and 20dp padding.
+  static const double productCardTextAreaHeight = 79.5;
+  static const double productHeartIconSize = 22;
+  static const double productAddIconSize = 14;
   static const double cartThumbnail = 66;
   static const double badgeMinSize = 18;
   static const double bottomNavItemMinHeight = 51;
@@ -70,4 +108,5 @@ abstract final class AppSizes {
   static const double bottomNavActivePillHeight = 26;
   static const double textButtonTarget = 48;
   static const double loadingIndicatorSize = 20;
+  static const double loadingIndicatorStrokeWidth = 2;
 }
