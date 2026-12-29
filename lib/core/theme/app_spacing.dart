@@ -60,6 +60,25 @@ abstract final class AppSpacing {
   static const double productCardInset = 10;
   static const double productCardAddGap = 6;
   static const double productCardAddTargetInset = 3;
+
+  // Product details.
+  static const double detailTopGap = 12;
+  static const double detailHeaderToImageGap = 16;
+  static const double detailImageToInfoGap = 20;
+  static const double detailCategoryToNameGap = 6;
+  static const double detailNameToRatingGap = 8;
+  static const double detailRatingToPriceGap = 12;
+  static const double detailPriceGap = 10;
+  static const double detailRatingGap = 4;
+  static const double detailDescriptionTopGap = 16;
+  static const double detailMetaTopGap = 20;
+  static const double detailContentBottomGap = 24;
+  static const double detailBadgeInset = 12;
+  static const double detailBadgeHorizontalPadding = 10;
+  static const double detailBadgeVerticalPadding = 4;
+  static const double detailBottomBarVerticalPadding = 16;
+  static const double detailBottomBarGap = 12;
+  static const double detailQuantityValueMinWidth = 20;
 }
 
 /// Shopora design-system corner-radius tokens.
@@ -103,6 +122,12 @@ abstract final class AppSizes {
   static const double bannerArrowStrokeWidth = 1.8;
   static const double bannerArrowHeadStartRatio = 0.62;
   static const double productImageAspectRatio = 1.23;
+  static const double productDetailImageAspectRatio = 1.19;
+  static const double productDetailCircleSize = 44;
+  static const double productDetailHeartIconSize = 22;
+  static const double productDetailRatingIconSize = 16;
+  static const double productDetailQuantityButtonSize = 44;
+  static const double productDetailQuantityIconSize = 18;
 
   /// Fits two 19.25dp product-name lines, a 21dp price line, and 20dp padding.
   static const double productCardTextAreaHeight = 79.5;

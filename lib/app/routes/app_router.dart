@@ -41,7 +41,7 @@ class AppRouter {
           return BlocProvider<ProductDetailsCubit>(
             create: (context) =>
                 getIt<ProductDetailsCubit>()..getProductDetails(id),
-            child: const ProductDetailsView(),
+            child: ProductDetailsView(productId: id),
           );
         },
       ),

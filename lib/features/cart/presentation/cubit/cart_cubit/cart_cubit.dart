@@ -17,12 +17,13 @@ class CartCubit extends Cubit<CartState> {
 
   CartCubit() : super(CartInitial());
 
-  void addToCart(ProductModel product) {
+  void addToCart(ProductModel product, {int quantity = 1}) {
+    final int amount = quantity < 1 ? 1 : quantity;
     final index = _items.indexWhere((item) => item.product.id == product.id);
     if (index != -1) {
-      _items[index].quantity++;
+      _items[index].quantity += amount;
     } else {
-      _items.add(CartItem(product: product));
+      _items.add(CartItem(product: product, quantity: amount));
     }
     emit(CartUpdated(List.of(_items)));
   }
