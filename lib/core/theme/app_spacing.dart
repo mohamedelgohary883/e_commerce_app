@@ -61,6 +61,39 @@ abstract final class AppSpacing {
   static const double productCardAddGap = 6;
   static const double productCardAddTargetInset = 3;
 
+  // Cart, profile, and shared states.
+  static const double pageTopGap = 12;
+  static const double pageHeadingGap = 16;
+  static const double countLabelTopGap = 6;
+  static const double cartItemGap = 12;
+  static const double cartCardPadding = 12;
+  static const double cartItemImageGap = 12;
+  static const double cartItemNameToPriceGap = 4;
+  static const double cartItemPriceToStepperGap = 10;
+  static const double cartStepperHeight = 40;
+  static const double cartStepperButtonSize = 36;
+  static const double cartStepperValueMinWidth = 28;
+  static const double cartSummaryTopGap = 20;
+  static const double cartSummaryPadding = 16;
+  static const double cartSummaryRowGap = 10;
+  static const double cartDividerVerticalGap = 12;
+  static const double cartCheckoutTopGap = 16;
+  static const double pageBottomGap = 24;
+  static const double emptyCircleSize = 88;
+  static const double emptyIconSize = 36;
+  static const double emptyTitleGap = 16;
+  static const double emptyMessageGap = 8;
+  static const double emptyActionGap = 20;
+  static const double profileSectionGap = 20;
+  static const double profileCardPadding = 14;
+  static const double profileAvatarSize = 52;
+  static const double profileAvatarGap = 14;
+  static const double profileMenuRowHeight = 56;
+  static const double profileMenuRowGap = 10;
+  static const double profileMenuHorizontalPadding = 14;
+  static const double profileMenuIconGap = 12;
+  static const double signOutTopGap = 20;
+
   // Product details.
   static const double detailTopGap = 12;
   static const double detailHeaderToImageGap = 16;
@@ -90,6 +123,7 @@ abstract final class AppRadii {
   static const double summary = 16;
   static const double profile = 16;
   static const double cartThumbnail = 12;
+  static const double cartStepper = 10;
   static const double welcomeImage = 22;
   static const double productDetailImage = 22;
   static const double addButton = 10;
@@ -128,6 +162,10 @@ abstract final class AppSizes {
   static const double productDetailRatingIconSize = 16;
   static const double productDetailQuantityButtonSize = 44;
   static const double productDetailQuantityIconSize = 18;
+  static const double cartItemImageSize = 80;
+  static const double navIconSize = 22;
+  static const double navBadgeSize = 18;
+  static const double profileMenuIconSize = 20;
 
   /// Fits two 19.25dp product-name lines, a 21dp price line, and 20dp padding.
   static const double productCardTextAreaHeight = 79.5;

@@ -1,14 +1,15 @@
 import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:e_commerce_app/app/routes/main_shell.dart';
-import 'package:e_commerce_app/features/catalog/presentation/cubit/product_details_cubit/product_details_cubit.dart';
-import 'package:e_commerce_app/features/cart/presentation/screens/cart_view.dart';
-import 'package:e_commerce_app/features/catalog/presentation/screens/home_view.dart';
-import 'package:e_commerce_app/features/onboarding/presentation/screens/on_boarding_view.dart';
-import 'package:e_commerce_app/features/catalog/presentation/screens/product_details_view.dart';
-import 'package:e_commerce_app/features/profile/presentation/screens/setting_view.dart';
 import 'package:e_commerce_app/features/auth/presentation/screens/sign_in_view.dart';
 import 'package:e_commerce_app/features/auth/presentation/screens/sign_up_view.dart';
+import 'package:e_commerce_app/features/cart/presentation/screens/cart_view.dart';
+import 'package:e_commerce_app/features/catalog/presentation/cubit/product_details_cubit/product_details_cubit.dart';
+import 'package:e_commerce_app/features/catalog/presentation/screens/home_view.dart';
+import 'package:e_commerce_app/features/catalog/presentation/screens/product_details_view.dart';
+import 'package:e_commerce_app/features/favorites/presentation/screens/favorites_view.dart';
+import 'package:e_commerce_app/features/onboarding/presentation/screens/on_boarding_view.dart';
 import 'package:e_commerce_app/features/onboarding/presentation/screens/splash_view.dart';
+import 'package:e_commerce_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -61,6 +62,14 @@ class AppRouter {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/favorites_view',
+                builder: (context, state) => const FavoritesView(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/cart_view',
                 builder: (context, state) => const CartView(),
               ),
@@ -70,7 +79,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: '/settings_view',
-                builder: (context, state) => const SettingView(),
+                builder: (context, state) => const ProfileView(),
               ),
             ],
           ),
