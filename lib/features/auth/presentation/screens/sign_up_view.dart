@@ -35,23 +35,23 @@ class _SignUpViewState extends State<SignUpView> {
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is SignupSuccess) {
-            context.push(
-              '/verify_email_view',
-              extra: _emailController.text.trim(),
-            );
+            context.go('/sign_in_view', extra: state.email);
+          } else if (state is AuthSignedIn) {
+            context.go('/home_view');
           }
         },
         builder: (context, state) {
-          final isLoading = state is AuthLoading;
-          final errorMessage = state is AuthFailure ? state.errorMessage : null;
+          final loading = state is AuthLoading ? state : null;
           return SignUpViewBody(
             formKey: _formKey,
             firstNameController: _firstNameController,
             lastNameController: _lastNameController,
             emailController: _emailController,
             passwordController: _passwordController,
-            isLoading: isLoading,
-            errorMessage: errorMessage,
+            isLoading: loading != null,
+            isPrimaryLoading: loading?.operation == AuthOperation.signUp,
+            isGoogleLoading: loading?.operation == AuthOperation.google,
+            errorMessage: state is AuthFailure ? state.errorMessage : null,
           );
         },
       ),

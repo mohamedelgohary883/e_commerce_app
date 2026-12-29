@@ -1,26 +1,41 @@
 part of 'auth_cubit.dart';
 
-sealed class AuthState {}
+enum AuthOperation { login, signUp, google, passwordReset, resendVerification }
 
-final class AuthInitial extends AuthState {}
+sealed class AuthState {
+  const AuthState();
+}
 
-final class AuthLoading extends AuthState {}
+final class AuthInitial extends AuthState {
+  const AuthInitial();
+}
 
-final class LoginSuccess extends AuthState {
-  final Map<String, dynamic> response;
-  LoginSuccess(this.response);
+final class AuthLoading extends AuthState {
+  final AuthOperation operation;
+  const AuthLoading(this.operation);
+}
+
+final class AuthSignedIn extends AuthState {
+  const AuthSignedIn();
 }
 
 final class SignupSuccess extends AuthState {
-  final Map<String, dynamic> response;
-  SignupSuccess(this.response);
+  final String email;
+  const SignupSuccess(this.email);
 }
 
-final class VerifyEmailSuccess extends AuthState {}
+final class PasswordResetEmailSent extends AuthState {
+  final String email;
+  const PasswordResetEmailSent(this.email);
+}
 
-final class ResendOtpSuccess extends AuthState {}
+final class VerificationEmailResent extends AuthState {
+  final String email;
+  const VerificationEmailResent(this.email);
+}
 
 final class AuthFailure extends AuthState {
   final String errorMessage;
-  AuthFailure(this.errorMessage);
+  final bool isEmailNotVerified;
+  const AuthFailure(this.errorMessage, {this.isEmailNotVerified = false});
 }

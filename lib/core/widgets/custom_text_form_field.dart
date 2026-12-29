@@ -10,6 +10,7 @@ class CustomTextFormField extends StatefulWidget {
     this.label,
     this.hint,
     this.validator,
+    this.fieldKey,
     this.isPassword = false,
     this.keyboardType,
   });
@@ -26,6 +27,7 @@ class CustomTextFormField extends StatefulWidget {
   final String? hint;
 
   final String? Function(String?)? validator;
+  final GlobalKey<FormFieldState<String>>? fieldKey;
   final bool isPassword;
   final TextInputType? keyboardType;
 
@@ -39,6 +41,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
   @override
   Widget build(BuildContext context) {
     final field = TextFormField(
+      key: widget.fieldKey,
       obscureText: widget.isPassword ? obscureText : false,
       keyboardType: widget.keyboardType,
       controller: widget._controller,

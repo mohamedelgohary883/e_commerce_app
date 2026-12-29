@@ -1,25 +1,32 @@
 import 'package:e_commerce_app/core/errors/failure.dart';
+import 'package:e_commerce_app/features/auth/domain/entities/auth_user.dart';
 import 'package:fpdart/fpdart.dart';
 
 abstract class AuthRepo {
-  Future<Either<Failure, Map<String, dynamic>>> login({
+  Future<Either<Failure, AuthUser>> login({
     required String email,
     required String password,
   });
 
-  Future<Either<Failure, Map<String, dynamic>>> signUp({
+  Future<Either<Failure, void>> signUp({
     required String firstName,
     required String lastName,
     required String email,
     required String password,
   });
 
-  Future<Either<Failure, void>> verifyEmail({
+  Future<Either<Failure, AuthUser>> signInWithGoogle();
+
+  Future<Either<Failure, void>> resendVerificationEmail({
     required String email,
-    required String otp,
+    required String password,
   });
 
-  Future<Either<Failure, Map<String, dynamic>>> resendOtp({
-    required String email,
-  });
+  Future<Either<Failure, void>> sendPasswordResetEmail({required String email});
+
+  Future<bool> hasVerifiedSession();
+
+  String? get currentUserDisplayName;
+
+  Future<void> logout();
 }

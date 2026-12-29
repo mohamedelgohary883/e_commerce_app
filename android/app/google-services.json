@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "417232554275",
+    "project_id": "shopora-cd4d5",
+    "storage_bucket": "shopora-cd4d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:417232554275:android:533c2928b3cbabc620a496",
+        "android_client_info": {
+          "package_name": "com.mohamedelgohary.shopora"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "417232554275-vrv93dttvktv0kjldu07k43qi5p3qhak.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mohamedelgohary.shopora",
+            "certificate_hash": "f973679ac18145d4de4abf25c0c35df89fc7f7b2"
+          }
+        },
+        {
+          "client_id": "417232554275-c0cer2506m1qck30ap0ptpge2puvpmoq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhKyAmu1dYORxN0h9YinLF9ap1bVct2f8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "417232554275-c0cer2506m1qck30ap0ptpge2puvpmoq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

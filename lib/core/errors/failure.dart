@@ -104,3 +104,20 @@ class ServerFailure extends Failure {
     }
   }
 }
+
+class AuthServiceFailure extends Failure {
+  const AuthServiceFailure(super.errMessage);
+}
+
+class EmailNotVerifiedFailure extends Failure {
+  final String email;
+
+  const EmailNotVerifiedFailure(this.email)
+    : super(
+        'Please verify your email before signing in. Check your inbox for the verification link.',
+      );
+}
+
+class GoogleSignInCanceledFailure extends Failure {
+  const GoogleSignInCanceledFailure() : super('Google sign-in was canceled.');
+}

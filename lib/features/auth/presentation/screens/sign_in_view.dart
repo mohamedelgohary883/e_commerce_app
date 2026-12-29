@@ -6,7 +6,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SignInView extends StatefulWidget {
-  const SignInView({super.key});
+  const SignInView({super.key, this.initialEmail});
+
+  final String? initialEmail;
 
   @override
   State<SignInView> createState() => _SignInViewState();
@@ -14,8 +16,15 @@ class SignInView extends StatefulWidget {
 
 class _SignInViewState extends State<SignInView> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _emailFieldKey = GlobalKey<FormFieldState<String>>();
   final _passwordController = TextEditingController();
+  late final TextEditingController _emailController;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailController = TextEditingController(text: widget.initialEmail ?? '');
+  }
 
   @override
   void dispose() {
@@ -30,19 +39,40 @@ class _SignInViewState extends State<SignInView> {
       create: (context) => getIt<AuthCubit>(),
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state is LoginSuccess) {
+          if (state is AuthSignedIn) {
             context.go('/home_view');
           }
         },
         builder: (context, state) {
-          final isLoading = state is AuthLoading;
-          final errorMessage = state is AuthFailure ? state.errorMessage : null;
+          final loading = state is AuthLoading ? state : null;
+          final failure = state is AuthFailure ? state : null;
+
+          String? successMessage;
+          if (state is PasswordResetEmailSent) {
+            successMessage =
+                'Password reset link sent to ${state.email}. Check your inbox.';
+          } else if (state is VerificationEmailResent) {
+            successMessage =
+                'Verification email sent to ${state.email}. Check your inbox.';
+          } else if (state is! AuthFailure && widget.initialEmail != null) {
+            successMessage =
+                'Verification link sent to ${widget.initialEmail}. '
+                'Please verify your email, then sign in.';
+          }
+
           return SignInViewBody(
             formKey: _formKey,
+            emailFieldKey: _emailFieldKey,
             emailController: _emailController,
             passwordController: _passwordController,
-            isLoading: isLoading,
-            errorMessage: errorMessage,
+            isLoading: loading != null,
+            isPrimaryLoading: loading?.operation == AuthOperation.login,
+            isGoogleLoading: loading?.operation == AuthOperation.google,
+            errorMessage: failure?.errorMessage,
+            successMessage: successMessage,
+            showResendVerification:
+                failure?.isEmailNotVerified == true ||
+                state is VerificationEmailResent,
           );
         },
       ),

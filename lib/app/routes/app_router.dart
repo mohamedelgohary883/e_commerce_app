@@ -9,7 +9,6 @@ import 'package:e_commerce_app/features/profile/presentation/screens/setting_vie
 import 'package:e_commerce_app/features/auth/presentation/screens/sign_in_view.dart';
 import 'package:e_commerce_app/features/auth/presentation/screens/sign_up_view.dart';
 import 'package:e_commerce_app/features/onboarding/presentation/screens/splash_view.dart';
-import 'package:e_commerce_app/features/auth/presentation/screens/verify_email_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -31,14 +30,8 @@ class AppRouter {
       GoRoute(
         path: '/sign_in_view',
         builder: (context, state) {
-          return const SignInView();
-        },
-      ),
-      GoRoute(
-        path: '/verify_email_view',
-        builder: (context, state) {
-          final email = state.extra as String? ?? '';
-          return VerifyEmailView(email: email);
+          final email = state.extra is String ? state.extra as String : null;
+          return SignInView(initialEmail: email);
         },
       ),
       GoRoute(

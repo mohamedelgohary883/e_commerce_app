@@ -6,6 +6,7 @@ class ProductModel {
   String? coverPictureUrl;
 
   double? price;
+  List<String> categories;
 
   ProductModel({
     this.id,
@@ -14,6 +15,7 @@ class ProductModel {
     this.description,
     this.coverPictureUrl,
     this.price,
+    this.categories = const [],
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) => ProductModel(
@@ -23,6 +25,7 @@ class ProductModel {
     description: json['description'] as String?,
     coverPictureUrl: json['coverPictureUrl'] as String?,
     price: json['price'] as double?,
+    categories: _parseCategories(json['categories']),
   );
 
   Map<String, dynamic> toJson() => {
@@ -32,5 +35,11 @@ class ProductModel {
     'description': description,
     'coverPictureUrl': coverPictureUrl,
     'price': price,
+    'categories': categories,
   };
+}
+
+List<String> _parseCategories(dynamic value) {
+  if (value is! List) return const [];
+  return value.whereType<String>().toList(growable: false);
 }

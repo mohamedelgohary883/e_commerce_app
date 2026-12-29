@@ -1,6 +1,7 @@
 import 'package:e_commerce_app/core/errors/failure.dart';
-import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:e_commerce_app/features/auth/data/datasources/auth_data_source.dart';
+import 'package:e_commerce_app/features/auth/domain/entities/auth_user.dart';
+import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:fpdart/fpdart.dart';
 
 class AuthRepoImpl implements AuthRepo {
@@ -8,7 +9,7 @@ class AuthRepoImpl implements AuthRepo {
   AuthRepoImpl(this.remoteDataSource);
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> login({
+  Future<Either<Failure, AuthUser>> login({
     required String email,
     required String password,
   }) {
@@ -16,7 +17,7 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> signUp({
+  Future<Either<Failure, void>> signUp({
     required String firstName,
     required String lastName,
     required String email,
@@ -31,17 +32,38 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<Failure, void>> verifyEmail({
-    required String email,
-    required String otp,
-  }) {
-    return remoteDataSource.verifyEmail(email: email, otp: otp);
+  Future<Either<Failure, AuthUser>> signInWithGoogle() {
+    return remoteDataSource.signInWithGoogle();
   }
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> resendOtp({
+  Future<Either<Failure, void>> resendVerificationEmail({
+    required String email,
+    required String password,
+  }) {
+    return remoteDataSource.resendVerificationEmail(
+      email: email,
+      password: password,
+    );
+  }
+
+  @override
+  Future<Either<Failure, void>> sendPasswordResetEmail({
     required String email,
   }) {
-    return remoteDataSource.resendOtp(email: email);
+    return remoteDataSource.sendPasswordResetEmail(email: email);
+  }
+
+  @override
+  Future<bool> hasVerifiedSession() {
+    return remoteDataSource.hasVerifiedSession();
+  }
+
+  @override
+  String? get currentUserDisplayName => remoteDataSource.currentUserDisplayName;
+
+  @override
+  Future<void> logout() {
+    return remoteDataSource.logout();
   }
 }

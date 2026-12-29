@@ -32,6 +32,12 @@ abstract final class AppColors {
   static const Color toastBackground = Color.fromRGBO(0x21, 0x1B, 0x12, 0.95);
   static const Color toastText = Color(0xFFFFF8EB);
 
+  // Google brand mark.
+  static const Color googleBlue = Color(0xFF4285F4);
+  static const Color googleGreen = Color(0xFF34A853);
+  static const Color googleYellow = Color(0xFFFBBC05);
+  static const Color googleRed = Color(0xFFEA4335);
+
   // Error: the prototype defines none; this is the single new color choice.
   static const Color error = Color(0xFFB3261E);
 }

@@ -1,9 +1,13 @@
+import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
 import 'package:e_commerce_app/core/widgets/custom_text_form_field.dart';
 import 'package:e_commerce_app/features/auth/presentation/cubit/auth_cubit/auth_cubit.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_footer.dart';
+import 'package:e_commerce_app/features/auth/presentation/widgets/auth_google_section.dart';
+import 'package:e_commerce_app/features/auth/presentation/widgets/auth_link_button.dart';
+import 'package:e_commerce_app/features/auth/presentation/widgets/auth_notice.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_page_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,31 +16,44 @@ import 'package:go_router/go_router.dart';
 class SignInViewBody extends StatelessWidget {
   const SignInViewBody({
     super.key,
-    required this._formKey,
-    required this._emailController,
-    required this._passwordController,
+    required this.formKey,
+    required this.emailFieldKey,
+    required this.emailController,
+    required this.passwordController,
     required this.isLoading,
+    required this.isPrimaryLoading,
+    required this.isGoogleLoading,
     this.errorMessage,
+    this.successMessage,
+    this.showResendVerification = false,
   });
 
-  final GlobalKey<FormState> _formKey;
-  final TextEditingController _emailController;
-  final TextEditingController _passwordController;
+  final GlobalKey<FormState> formKey;
+  final GlobalKey<FormFieldState<String>> emailFieldKey;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
   final bool isLoading;
+  final bool isPrimaryLoading;
+  final bool isGoogleLoading;
   final String? errorMessage;
+  final String? successMessage;
+  final bool showResendVerification;
 
   @override
   Widget build(BuildContext context) {
+    final authCubit = context.read<AuthCubit>();
     return AuthPageShell(
       heading: 'Welcome back',
       onBack: () => context.go('/onboarding'),
       child: Form(
-        key: _formKey,
+        key: formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomTextFormField(
-              controller: _emailController,
+              controller: emailController,
+              fieldKey: emailFieldKey,
+              keyboardType: TextInputType.emailAddress,
               label: 'Email address',
               text: 'you@example.com',
               validator: (value) => (value == null || !value.contains('@'))
@@ -46,38 +63,55 @@ class SignInViewBody extends StatelessWidget {
             const SizedBox(height: AppSpacing.formFieldGap),
             CustomTextFormField(
               isPassword: true,
-              controller: _passwordController,
+              controller: passwordController,
               label: 'Password',
               text: 'At least 6 characters',
               validator: (value) => (value == null || value.length < 6)
                   ? 'Password must be at least 6 characters'
                   : null,
             ),
-            const SizedBox(height: AppSpacing.formFieldGap),
-            if (errorMessage != null) ...[
-              Text(
-                errorMessage!,
-                style: AppTextStyles.body.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: AuthLinkButton(
+                label: 'Forgot password?',
+                onPressed: isLoading
+                    ? null
+                    : () {
+                        final isValid =
+                            emailFieldKey.currentState?.validate() ?? false;
+                        if (isValid) {
+                          authCubit.sendPasswordResetEmail(
+                            email: emailController.text,
+                          );
+                        }
+                      },
               ),
-              const SizedBox(height: AppSpacing.authErrorGap),
-            ] else
-              const SizedBox(height: AppSpacing.authSubmitTopGap),
-            CustomButton(
+            ),
+            _StatusMessage(
+              errorMessage: errorMessage,
+              successMessage: successMessage,
+              showResendVerification: showResendVerification,
               isLoading: isLoading,
+              onResend: authCubit.resendVerificationEmail,
+            ),
+            CustomButton(
+              isLoading: isPrimaryLoading,
               onPressed: isLoading
                   ? null
                   : () {
-                      if (_formKey.currentState!.validate()) {
-                        context.read<AuthCubit>().login(
-                          email: _emailController.text.trim(),
-                          password: _passwordController.text,
+                      if (formKey.currentState!.validate()) {
+                        authCubit.login(
+                          email: emailController.text.trim(),
+                          password: passwordController.text,
                         );
                       }
                     },
               text: 'Sign in',
               trailingIcon: Icons.arrow_forward,
+            ),
+            AuthGoogleSection(
+              isLoading: isGoogleLoading,
+              onPressed: isLoading ? null : () => authCubit.signInWithGoogle(),
             ),
             const SizedBox(height: AppSpacing.authFooterTopGap),
             AuthFooter(
@@ -88,6 +122,52 @@ class SignInViewBody extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _StatusMessage extends StatelessWidget {
+  const _StatusMessage({
+    required this.errorMessage,
+    required this.successMessage,
+    required this.showResendVerification,
+    required this.isLoading,
+    required this.onResend,
+  });
+
+  final String? errorMessage;
+  final String? successMessage;
+  final bool showResendVerification;
+  final bool isLoading;
+  final Future<void> Function() onResend;
+
+  @override
+  Widget build(BuildContext context) {
+    if (errorMessage == null && successMessage == null) {
+      return const SizedBox(height: AppSpacing.authSubmitTopGap);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (errorMessage != null)
+          Text(
+            errorMessage!,
+            style: AppTextStyles.body.copyWith(
+              color: Theme.of(context).colorScheme.error,
+            ),
+          )
+        else
+          AuthNotice(message: successMessage!),
+        if (showResendVerification)
+          AuthLinkButton(
+            label: 'Resend verification email',
+            onPressed: isLoading ? null : () => onResend(),
+            color: AppColors.emerald,
+            underline: true,
+          ),
+        const SizedBox(height: AppSpacing.authErrorGap),
+      ],
     );
   }
 }

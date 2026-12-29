@@ -31,6 +31,12 @@ abstract final class AppSpacing {
   static const double authSubmitTopGap = 8;
   static const double authFooterTopGap = 20;
   static const double authFooterGap = 6;
+  static const double authDividerTopGap = 20;
+  static const double authDividerHorizontalGap = 12;
+  static const double authGoogleTopGap = 12;
+  static const double authGoogleIconGap = 10;
+  static const double authGoogleHorizontalPadding = 16;
+  static const double authNoticePadding = 12;
 
   // Home.
   static const double homeHeaderTopGap = 12;
@@ -82,6 +88,7 @@ abstract final class AppSizes {
   static const double buttonMinHeight = 48;
   static const double inputMinHeight = 48;
   static const double authBackButtonSize = 44;
+  static const double authGoogleIconSize = 20;
   static const double categoryChipHeight = 40;
   static const double iconTouchTarget = 44;
   static const double visualChip = 32;

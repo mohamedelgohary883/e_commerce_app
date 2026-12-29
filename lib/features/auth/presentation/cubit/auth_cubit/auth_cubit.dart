@@ -1,4 +1,4 @@
-import 'package:e_commerce_app/core/storage/local_storage_service.dart';
+import 'package:e_commerce_app/core/errors/failure.dart';
 import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -6,33 +6,29 @@ part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final AuthRepo authRepo;
-  final LocalStorageService localStorageService;
-  AuthCubit(this.authRepo, this.localStorageService) : super(AuthInitial());
+
+  String? _pendingVerificationEmail;
+  String? _pendingVerificationPassword;
+
+  AuthCubit(this.authRepo) : super(const AuthInitial());
 
   Future<void> login({required String email, required String password}) async {
-    emit(AuthLoading());
-    final result = await authRepo.login(email: email, password: password);
-    await result.fold(
-      (failure) async => emit(AuthFailure(failure.errMessage)),
-      (response) async {
-        final payload = response['data'] is Map<String, dynamic>
-            ? response['data'] as Map<String, dynamic>
-            : response;
+    emit(const AuthLoading(AuthOperation.login));
+    _clearPendingVerification();
 
-        final token = payload['accessToken'] as String?;
-        if (token != null && token.isNotEmpty) {
-          await localStorageService.saveToken(token);
-        }
-
-        final firstName = payload['firstName'] ?? payload['name'];
-        if (firstName is String && firstName.isNotEmpty) {
-          await localStorageService.saveUserName(firstName);
-        }
-        print('LOGIN RESPONSE: $response');
-        print('TOKEN SAVED: $token');
-        emit(LoginSuccess(response));
-      },
+    final result = await authRepo.login(
+      email: email.trim(),
+      password: password,
     );
+    result.fold((failure) {
+      if (failure is EmailNotVerifiedFailure) {
+        _pendingVerificationEmail = email.trim();
+        _pendingVerificationPassword = password;
+        emit(AuthFailure(failure.errMessage, isEmailNotVerified: true));
+      } else {
+        emit(AuthFailure(failure.errMessage));
+      }
+    }, (_) => emit(const AuthSignedIn()));
   }
 
   Future<void> signUp({
@@ -41,42 +37,80 @@ class AuthCubit extends Cubit<AuthState> {
     required String email,
     required String password,
   }) async {
-    emit(AuthLoading());
+    emit(const AuthLoading(AuthOperation.signUp));
+    _clearPendingVerification();
+
     final result = await authRepo.signUp(
       firstName: firstName,
       lastName: lastName,
       email: email,
       password: password,
     );
-    await result.fold(
-      (failure) async => emit(AuthFailure(failure.errMessage)),
-      (response) async {
-        await localStorageService.saveUserName(firstName);
-        emit(SignupSuccess(response));
-      },
+    result.fold(
+      (failure) => emit(AuthFailure(failure.errMessage)),
+      (_) => emit(SignupSuccess(email.trim())),
     );
   }
 
-  Future<void> verifyEmail({required String email, required String otp}) async {
-    emit(AuthLoading());
-    final result = await authRepo.verifyEmail(email: email, otp: otp);
+  Future<void> signInWithGoogle() async {
+    emit(const AuthLoading(AuthOperation.google));
+    _clearPendingVerification();
+
+    final result = await authRepo.signInWithGoogle();
+    result.fold((failure) {
+      if (failure is GoogleSignInCanceledFailure) {
+        emit(const AuthInitial());
+      } else {
+        emit(AuthFailure(failure.errMessage));
+      }
+    }, (_) => emit(const AuthSignedIn()));
+  }
+
+  Future<void> sendPasswordResetEmail({required String email}) async {
+    final normalizedEmail = email.trim();
+    emit(const AuthLoading(AuthOperation.passwordReset));
+
+    final result = await authRepo.sendPasswordResetEmail(
+      email: normalizedEmail,
+    );
     result.fold(
       (failure) => emit(AuthFailure(failure.errMessage)),
-      (_) => emit(VerifyEmailSuccess()),
+      (_) => emit(PasswordResetEmailSent(normalizedEmail)),
     );
   }
 
-  Future<void> resendOtp({required String email}) async {
-    emit(AuthLoading());
-    final result = await authRepo.resendOtp(email: email);
+  Future<void> resendVerificationEmail() async {
+    final email = _pendingVerificationEmail;
+    final password = _pendingVerificationPassword;
+    if (email == null || password == null) {
+      emit(
+        const AuthFailure(
+          'Please sign in again to request a verification email.',
+        ),
+      );
+      return;
+    }
+
+    emit(const AuthLoading(AuthOperation.resendVerification));
+    final result = await authRepo.resendVerificationEmail(
+      email: email,
+      password: password,
+    );
     result.fold(
-      (failure) => emit(AuthFailure(failure.errMessage)),
-      (_) => emit(ResendOtpSuccess()),
+      (failure) =>
+          emit(AuthFailure(failure.errMessage, isEmailNotVerified: true)),
+      (_) => emit(VerificationEmailResent(email)),
     );
   }
 
   Future<void> logout() async {
-    await localStorageService.clearToken();
-    emit(AuthInitial());
+    await authRepo.logout();
+    _clearPendingVerification();
+    emit(const AuthInitial());
+  }
+
+  void _clearPendingVerification() {
+    _pendingVerificationEmail = null;
+    _pendingVerificationPassword = null;
   }
 }

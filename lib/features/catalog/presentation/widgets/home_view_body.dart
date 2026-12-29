@@ -1,11 +1,11 @@
 import 'package:e_commerce_app/app/di/injection.dart';
-import 'package:e_commerce_app/core/storage/local_storage_service.dart';
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
-import 'package:e_commerce_app/features/catalog/presentation/cubit/category_cubit/category_cubit.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
+import 'package:e_commerce_app/features/catalog/presentation/product_categories.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_banner.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_category_chips.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_header.dart';
@@ -30,7 +30,6 @@ class _HomeViewBodyState extends State<HomeViewBody> {
   void initState() {
     super.initState();
     context.read<ProductCubit>().getProducts();
-    context.read<CategoryCubit>().getCategories();
   }
 
   void _scrollToCollection() {
@@ -45,9 +44,11 @@ class _HomeViewBodyState extends State<HomeViewBody> {
   }
 
   String _greeting() {
-    final String? name = getIt<LocalStorageService>().getUserName()?.trim();
-    if (name == null || name.isEmpty) return 'Hello.';
-    return 'Hello, $name.';
+    final String? displayName = getIt<AuthRepo>().currentUserDisplayName
+        ?.trim();
+    if (displayName == null || displayName.isEmpty) return 'Hello.';
+    final String firstName = displayName.split(RegExp(r'\s+')).first;
+    return 'Hello, $firstName.';
   }
 
   String _piecesLabel(int count) => '$count ${count == 1 ? 'piece' : 'pieces'}';
@@ -81,21 +82,14 @@ class _HomeViewBodyState extends State<HomeViewBody> {
                     const SizedBox(height: AppSpacing.homeSearchTopGap),
                     const HomeSearchBar(),
                     const SizedBox(height: AppSpacing.homeChipsTopGap),
-                    BlocBuilder<CategoryCubit, CategoryState>(
+                    BlocBuilder<ProductCubit, ProductState>(
                       builder: (context, state) {
-                        print("Category State: ${state.runtimeType}");
-                        if (state is CategorySuccess) {
-                          print("Count = ${state.categories.length}");
-                          final List<String> names = state.categories
-                              .map((category) => category.name?.trim() ?? '')
-                              .where((name) => name.isNotEmpty)
-                              .toList(growable: false);
-                          return HomeCategoryChips(categories: names);
-                        }
-                        if (state is CategoryFailure) {
-                          print(state.errorMessage);
-                        }
-                        return const HomeCategoryChips();
+                        final products = state is ProductSuccess
+                            ? state.products
+                            : const <ProductModel>[];
+                        return HomeCategoryChips(
+                          categories: categoryLabelsFor(products),
+                        );
                       },
                     ),
                     const SizedBox(height: AppSpacing.homeBannerTopGap),
