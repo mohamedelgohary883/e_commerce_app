@@ -2,6 +2,7 @@ class ProductModel {
   String? id;
   String? productCode;
   String? name;
+  String? arabicName;
   String? description;
   String? coverPictureUrl;
 
@@ -17,6 +18,7 @@ class ProductModel {
     this.id,
     this.productCode,
     this.name,
+    this.arabicName,
     this.description,
     this.coverPictureUrl,
     this.price,
@@ -32,6 +34,7 @@ class ProductModel {
     id: json['id'] as String?,
     productCode: json['productCode'] as String?,
     name: json['name'] as String?,
+    arabicName: json['arabicName'] as String?,
     description: json['description'] as String?,
     coverPictureUrl: json['coverPictureUrl'] as String?,
     price: _toDouble(json['price']),
@@ -47,6 +50,7 @@ class ProductModel {
     'id': id,
     'productCode': productCode,
     'name': name,
+    'arabicName': arabicName,
     'description': description,
     'coverPictureUrl': coverPictureUrl,
     'price': price,

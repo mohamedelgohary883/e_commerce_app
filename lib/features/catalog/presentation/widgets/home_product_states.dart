@@ -2,6 +2,7 @@ import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
+import 'package:e_commerce_app/core/widgets/shopora_empty_state.dart';
 import 'package:flutter/material.dart';
 
 class HomeLoadingState extends StatelessWidget {
@@ -29,6 +30,58 @@ class HomeEmptyState extends StatelessWidget {
     return const _MessageBlock(
       title: 'No pieces yet',
       message: 'New arrivals are on their way. Check back soon.',
+    );
+  }
+}
+
+class HomeNoResultsState extends StatelessWidget {
+  const HomeNoResultsState({super.key, required this.onClearFilters});
+
+  final VoidCallback onClearFilters;
+
+  @override
+  Widget build(BuildContext context) {
+    return ShoporaEmptyState(
+      icon: Icons.search_off_rounded,
+      title: 'No products found',
+      message: 'Try a different search or category.',
+      actionLabel: 'Clear filters',
+      onAction: onClearFilters,
+    );
+  }
+}
+
+class HomePartialNotice extends StatelessWidget {
+  const HomePartialNotice({super.key, required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppRadii.input),
+        border: Border.all(color: AppColors.line, width: AppSizes.borderWidth),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.info_outline_rounded,
+            size: 18,
+            color: AppColors.error,
+          ),
+          const SizedBox(width: AppSpacing.homeStateGap),
+          Expanded(
+            child: Text(
+              message,
+              style: AppTextStyles.muted.copyWith(fontSize: 13, height: 1.45),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

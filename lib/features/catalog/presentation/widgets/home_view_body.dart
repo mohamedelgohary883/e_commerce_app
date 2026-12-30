@@ -3,16 +3,15 @@ import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
-import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
-import 'package:e_commerce_app/features/catalog/presentation/product_categories.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_banner.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_category_chips.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_collection_header.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_header.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_product_grid.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_product_states.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_search_bar.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/home_section_header.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/product_item.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_sort_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -25,11 +24,18 @@ class HomeViewBody extends StatefulWidget {
 
 class _HomeViewBodyState extends State<HomeViewBody> {
   final GlobalKey _sectionKey = GlobalKey();
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     context.read<ProductCubit>().getProducts();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   void _scrollToCollection() {
@@ -53,6 +59,23 @@ class _HomeViewBodyState extends State<HomeViewBody> {
 
   String _piecesLabel(int count) => '$count ${count == 1 ? 'piece' : 'pieces'}';
 
+  void _clearFilters() {
+    FocusScope.of(context).unfocus();
+    _searchController.clear();
+    context.read<ProductCubit>().clearFilters();
+  }
+
+  Future<void> _openSortSheet(ProductSort selected) async {
+    FocusScope.of(context).unfocus();
+    final ProductSort? picked = await showHomeSortSheet(
+      context: context,
+      selected: selected,
+    );
+    if (picked != null && mounted) {
+      context.read<ProductCubit>().selectSort(picked);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -60,6 +83,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
       body: SafeArea(
         bottom: false,
         child: CustomScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
@@ -80,15 +104,30 @@ class _HomeViewBodyState extends State<HomeViewBody> {
                       style: AppTextStyles.muted,
                     ),
                     const SizedBox(height: AppSpacing.homeSearchTopGap),
-                    const HomeSearchBar(),
+                    HomeSearchBar(
+                      controller: _searchController,
+                      onQueryChanged: (query) =>
+                          context.read<ProductCubit>().setSearchQuery(query),
+                      onSubmitted: (query) =>
+                          context.read<ProductCubit>().applySearchNow(query),
+                      onCleared: () =>
+                          context.read<ProductCubit>().clearSearch(),
+                    ),
                     const SizedBox(height: AppSpacing.homeChipsTopGap),
                     BlocBuilder<ProductCubit, ProductState>(
                       builder: (context, state) {
-                        final products = state is ProductSuccess
-                            ? state.products
-                            : const <ProductModel>[];
+                        final ProductSuccess? success = state is ProductSuccess
+                            ? state
+                            : null;
                         return HomeCategoryChips(
-                          categories: categoryLabelsFor(products),
+                          categories: success?.categories ?? const <String>[],
+                          selectedCategory: success?.selectedCategory,
+                          onSelected: (category) {
+                            FocusScope.of(context).unfocus();
+                            context.read<ProductCubit>().selectCategory(
+                              category,
+                            );
+                          },
                         );
                       },
                     ),
@@ -97,12 +136,16 @@ class _HomeViewBodyState extends State<HomeViewBody> {
                     const SizedBox(height: AppSpacing.homeSectionTopGap),
                     BlocBuilder<ProductCubit, ProductState>(
                       builder: (context, state) {
-                        final String? countLabel = state is ProductSuccess
-                            ? _piecesLabel(state.products.length)
-                            : null;
-                        return HomeSectionHeader(
+                        if (state is! ProductSuccess) {
+                          return HomeCollectionHeader(key: _sectionKey);
+                        }
+                        return HomeCollectionHeader(
                           key: _sectionKey,
-                          countLabel: countLabel,
+                          countLabel: _piecesLabel(
+                            state.visibleProducts.length,
+                          ),
+                          onSort: () => _openSortSheet(state.sort),
+                          partialMessage: state.partialMessage,
                         );
                       },
                     ),
@@ -115,8 +158,9 @@ class _HomeViewBodyState extends State<HomeViewBody> {
             ),
             BlocBuilder<ProductCubit, ProductState>(
               builder: (context, state) {
-                if (state is ProductSuccess && state.products.isNotEmpty) {
-                  return _ProductGrid(products: state.products);
+                if (state is ProductSuccess &&
+                    state.visibleProducts.isNotEmpty) {
+                  return HomeProductGrid(products: state.visibleProducts);
                 }
                 return SliverPadding(
                   padding: const EdgeInsets.fromLTRB(
@@ -133,6 +177,9 @@ class _HomeViewBodyState extends State<HomeViewBody> {
                         onRetry: () =>
                             context.read<ProductCubit>().getProducts(),
                       ),
+                      ProductSuccess(:final products)
+                          when products.isNotEmpty =>
+                        HomeNoResultsState(onClearFilters: _clearFilters),
                       ProductSuccess() => const HomeEmptyState(),
                       _ => const HomeLoadingState(),
                     },
@@ -142,48 +189,6 @@ class _HomeViewBodyState extends State<HomeViewBody> {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ProductGrid extends StatelessWidget {
-  const _ProductGrid({required this.products});
-
-  final List<ProductModel> products;
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.pageHorizontal,
-        0,
-        AppSpacing.pageHorizontal,
-        AppSpacing.pageBottom,
-      ),
-      sliver: SliverLayoutBuilder(
-        builder: (context, constraints) {
-          final double cardWidth =
-              (constraints.crossAxisExtent - AppSpacing.productGridGap) / 2;
-          final double cardHeight =
-              AppSizes.borderWidth * 2 +
-              (cardWidth - AppSizes.borderWidth * 2) /
-                  AppSizes.productImageAspectRatio +
-              AppSizes.productCardTextAreaHeight;
-
-          return SliverGrid(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: AppSpacing.productGridGap,
-              crossAxisSpacing: AppSpacing.productGridGap,
-              mainAxisExtent: cardHeight,
-            ),
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => ProductItem(productModel: products[index]),
-              childCount: products.length,
-            ),
-          );
-        },
       ),
     );
   }

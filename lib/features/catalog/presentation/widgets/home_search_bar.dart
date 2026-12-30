@@ -3,9 +3,43 @@ import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-/// Visual-only home search field; filtering is not wired yet.
-class HomeSearchBar extends StatelessWidget {
-  const HomeSearchBar({super.key});
+/// Home search field with a 300ms cubit-driven debounce and clear action.
+class HomeSearchBar extends StatefulWidget {
+  const HomeSearchBar({
+    super.key,
+    required this.controller,
+    required this.onQueryChanged,
+    required this.onSubmitted,
+    required this.onCleared,
+  });
+
+  final TextEditingController controller;
+  final ValueChanged<String> onQueryChanged;
+  final ValueChanged<String> onSubmitted;
+  final VoidCallback onCleared;
+
+  @override
+  State<HomeSearchBar> createState() => _HomeSearchBarState();
+}
+
+class _HomeSearchBarState extends State<HomeSearchBar> {
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _clear() {
+    widget.controller.clear();
+    widget.onCleared();
+  }
+
+  void _submit(String value) {
+    widget.onSubmitted(value);
+    _focusNode.unfocus();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +62,57 @@ class HomeSearchBar extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.homeSearchIconGap),
           Expanded(
-            child: Text(
-              'Search accessories',
+            child: TextField(
+              controller: widget.controller,
+              focusNode: _focusNode,
+              onChanged: widget.onQueryChanged,
+              onSubmitted: _submit,
+              onTapOutside: (_) => _focusNode.unfocus(),
+              textInputAction: TextInputAction.search,
               maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.muted,
+              style: AppTextStyles.body,
+              cursorColor: AppColors.emerald,
+              decoration: const InputDecoration(
+                hintText: 'Search accessories',
+                hintStyle: AppTextStyles.muted,
+                hintMaxLines: 1,
+                isCollapsed: true,
+                filled: false,
+                contentPadding: EdgeInsets.zero,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+              ),
             ),
+          ),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: widget.controller,
+            builder: (context, value, child) {
+              if (value.text.isEmpty) return const SizedBox.shrink();
+              return IconButton(
+                onPressed: _clear,
+                tooltip: 'Clear search',
+                icon: const Icon(
+                  Icons.close_rounded,
+                  size: 20,
+                  color: AppColors.muted,
+                ),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints.tightFor(
+                  width: 36,
+                  height: 36,
+                ),
+                style: IconButton.styleFrom(
+                  fixedSize: const Size.square(36),
+                  minimumSize: const Size.square(36),
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              );
+            },
           ),
         ],
       ),
