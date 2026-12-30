@@ -9,8 +9,9 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<ProductCubit>(),
+    // Shared singleton: never close it when this branch is torn down.
+    return BlocProvider<ProductCubit>.value(
+      value: getIt<ProductCubit>(),
       child: const HomeViewBody(),
     );
   }

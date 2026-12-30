@@ -12,6 +12,11 @@ class OnboardingView extends StatelessWidget {
   const OnboardingView({super.key});
 
   void _finish(BuildContext context) {
+    if (context.canPop()) {
+      // Opened from Profile: return without touching onboarding state/session.
+      context.pop();
+      return;
+    }
     getIt<LocalStorageService>().setOnboardingSeen();
     context.go('/sign_in_view');
   }
@@ -31,26 +36,10 @@ class OnboardingView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const BrandMark(),
-                  TextButton(
-                    onPressed: () => _finish(context),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.pine,
-                      minimumSize: const Size.square(AppSizes.textButtonTarget),
-                      padding: EdgeInsets.zero,
-                      tapTargetSize: MaterialTapTargetSize.padded,
-                    ),
-                    child: Text(
-                      'Skip',
-                      style: AppTextStyles.label.copyWith(
-                        color: AppColors.pine,
-                      ),
-                    ),
-                  ),
-                ],
+              const SizedBox(height: AppSpacing.welcomeHeaderTopGap),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: BrandMark(),
               ),
               Expanded(
                 child: SingleChildScrollView(

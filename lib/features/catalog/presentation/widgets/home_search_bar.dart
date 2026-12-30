@@ -55,7 +55,7 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.search,
             size: AppSizes.searchIconSize,
             color: AppColors.ink,
@@ -71,13 +71,15 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
               textInputAction: TextInputAction.search,
               maxLines: 1,
               style: AppTextStyles.body,
+              textAlignVertical: TextAlignVertical.center,
               cursorColor: AppColors.emerald,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Search accessories',
                 hintStyle: AppTextStyles.muted,
                 hintMaxLines: 1,
                 isCollapsed: true,
                 filled: false,
+                constraints: const BoxConstraints(minHeight: 0, minWidth: 0),
                 contentPadding: EdgeInsets.zero,
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
@@ -95,7 +97,7 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
               return IconButton(
                 onPressed: _clear,
                 tooltip: 'Clear search',
-                icon: const Icon(
+                icon: Icon(
                   Icons.close_rounded,
                   size: 20,
                   color: AppColors.muted,
