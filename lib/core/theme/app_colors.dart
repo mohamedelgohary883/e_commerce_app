@@ -96,7 +96,7 @@ class ShoporaPalette {
     bottomNavSurface: Color(0xFF171C19),
     ink: Color(0xFFF2EEE4),
     brandWordmark: Color(0xFFFFFFFF),
-    muted: Color(0xFFA8B0A6),
+    muted: Color(0xFFC7C2B6),
     emerald: Color(0xFF0F766E),
     emeraldText: Color(0xFF9FD4C4),
     emeraldPressed: Color(0xFF0C6961),
