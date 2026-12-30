@@ -24,7 +24,6 @@ class ShoporaPalette {
     required this.imagePlaceholder,
     required this.bannerBackground,
     required this.bannerText,
-    required this.bannerMuted,
     required this.bannerAccent,
     required this.toastBackground,
     required this.toastText,
@@ -55,7 +54,6 @@ class ShoporaPalette {
   final Color imagePlaceholder;
   final Color bannerBackground;
   final Color bannerText;
-  final Color bannerMuted;
   final Color bannerAccent;
   final Color toastBackground;
   final Color toastText;
@@ -82,7 +80,6 @@ class ShoporaPalette {
     imagePlaceholder: Color(0xFFDFD3C1),
     bannerBackground: Color(0xFF332A1B),
     bannerText: Color(0xFFFFF8EB),
-    bannerMuted: Color(0xFFF0D4A8),
     bannerAccent: Color(0xFFE2C392),
     toastBackground: Color.fromRGBO(0x21, 0x1B, 0x12, 0.95),
     toastText: Color(0xFFFFF8EB),
@@ -110,7 +107,6 @@ class ShoporaPalette {
     imagePlaceholder: Color(0xFF2A322D),
     bannerBackground: Color(0xFF242C26),
     bannerText: Color(0xFFFFF8EB),
-    bannerMuted: Color(0xFFF0D4A8),
     bannerAccent: Color(0xFFE2C392),
     toastBackground: Color(0xFF2E3A34),
     toastText: Color(0xFFFFF8EB),
@@ -122,8 +118,6 @@ class ShoporaPalette {
 abstract final class AppColors {
   static ShoporaPalette _active = ShoporaPalette.light;
 
-  static ShoporaPalette get active => _active;
-
   static void activate(ShoporaPalette palette) => _active = palette;
 
   static Color get ivory => _active.ivory;
@@ -134,7 +128,6 @@ abstract final class AppColors {
   static Color get muted => _active.muted;
   static Color get emerald => _active.emerald;
   static Color get emeraldText => _active.emeraldText;
-  static Color get emeraldPressed => _active.emeraldPressed;
   static Color get pine => _active.pine;
   static Color get pineSurface => _active.pineSurface;
   static Color get onPine => _active.onPine;
@@ -145,7 +138,6 @@ abstract final class AppColors {
   static Color get imagePlaceholder => _active.imagePlaceholder;
   static Color get bannerBackground => _active.bannerBackground;
   static Color get bannerText => _active.bannerText;
-  static Color get bannerMuted => _active.bannerMuted;
   static Color get bannerAccent => _active.bannerAccent;
   static Color get toastBackground => _active.toastBackground;
   static Color get toastText => _active.toastText;

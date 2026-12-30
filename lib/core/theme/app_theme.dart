@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 /// Shopora design-system [ThemeData] assembled from a token palette.
 abstract final class AppTheme {
   static ThemeData get light => build(ShoporaPalette.light);
-  static ThemeData get dark => build(ShoporaPalette.dark);
 
   static ThemeData build(ShoporaPalette palette) {
     AppColors.activate(palette);

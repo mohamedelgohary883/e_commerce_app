@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/utils/money.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:e_commerce_app/features/cart/presentation/widgets/cart_quantity_stepper.dart';
 import 'package:flutter/material.dart';
@@ -101,7 +102,7 @@ class CartItemCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.cartItemNameToPriceGap),
                     Text(
-                      '\$${price.toStringAsFixed(2)}',
+                      formatMoney(price),
                       style: AppTextStyles.price,
                     ),
                     const SizedBox(

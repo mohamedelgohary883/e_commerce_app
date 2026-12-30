@@ -1,6 +1,7 @@
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/utils/money.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,7 @@ class CartSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String total = _money(subtotal);
+    final String total = formatMoney(subtotal);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -60,8 +61,6 @@ class CartSummaryCard extends StatelessWidget {
     );
   }
 }
-
-String _money(double amount) => '\$${amount.toStringAsFixed(2)}';
 
 class _SummaryRow extends StatelessWidget {
   const _SummaryRow({

@@ -1,6 +1,7 @@
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/utils/money.dart';
 import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 import 'package:flutter/material.dart';
 
@@ -96,9 +97,9 @@ class _PriceLine extends StatelessWidget {
       spacing: AppSpacing.detailPriceGap,
       runSpacing: AppSpacing.detailRatingGap,
       children: [
-        Text('\$${price.toStringAsFixed(2)}', style: _priceStyle),
+        Text(formatMoney(price), style: _priceStyle),
         if (originalPrice != null)
-          Text('\$${originalPrice!.toStringAsFixed(2)}', style: _oldPriceStyle),
+          Text(formatMoney(originalPrice!), style: _oldPriceStyle),
       ],
     );
   }

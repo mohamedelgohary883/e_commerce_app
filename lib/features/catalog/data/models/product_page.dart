@@ -1,3 +1,4 @@
+import 'package:e_commerce_app/core/utils/json_parsers.dart';
 import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 
 /// One page returned by the paginated products endpoint.
@@ -23,17 +24,10 @@ class ProductPage {
     final int itemCount = items.length;
     return ProductPage(
       items: items,
-      page: _toInt(json['page']) ?? 1,
-      pageSize: _toInt(json['pageSize']) ?? itemCount,
-      totalCount: _toInt(json['totalCount']) ?? itemCount,
+      page: parseIntOrNull(json['page']) ?? 1,
+      pageSize: parseIntOrNull(json['pageSize']) ?? itemCount,
+      totalCount: parseIntOrNull(json['totalCount']) ?? itemCount,
       hasNextPage: json['hasNextPage'] == true,
     );
   }
-}
-
-int? _toInt(dynamic value) {
-  if (value is int) return value;
-  if (value is num) return value.round();
-  if (value is String) return int.tryParse(value);
-  return null;
 }

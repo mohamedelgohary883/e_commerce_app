@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/utils/money.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/product_add_button.dart';
@@ -88,7 +89,7 @@ class ProductItem extends StatelessWidget {
                             style: AppTextStyles.productName,
                           ),
                           Text(
-                            '\$${productModel.price?.toStringAsFixed(2) ?? '0.00'}',
+                            formatMoney(productModel.price ?? 0),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.price,

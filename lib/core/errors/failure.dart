@@ -43,7 +43,7 @@ class ServerFailure extends Failure {
   factory ServerFailure.fromResponse(int? statusCode, dynamic response) {
     try {
       if (response is Map<String, dynamic>) {
-        // لو السيرفر رجع Validation Errors
+        // Validation errors returned by the server.
         if (response['errors'] is Map) {
           final errors = response['errors'] as Map;
 
@@ -58,12 +58,12 @@ class ServerFailure extends Failure {
           }
         }
 
-        // لو رجع Message
+        // Error message returned by the server.
         if (response['message'] != null) {
           return ServerFailure(response['message'].toString());
         }
 
-        // لو رجع Error
+        // Nested error object returned by the server.
         if (response['error'] != null) {
           final error = response['error'];
 
@@ -74,7 +74,7 @@ class ServerFailure extends Failure {
           return ServerFailure(error.toString());
         }
 
-        // لو رجع Title
+        // Title returned by the server.
         if (response['title'] != null) {
           return ServerFailure(response['title'].toString());
         }

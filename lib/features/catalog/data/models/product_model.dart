@@ -1,3 +1,5 @@
+import 'package:e_commerce_app/core/utils/json_parsers.dart';
+
 class ProductModel {
   String? id;
   String? productCode;
@@ -44,11 +46,11 @@ class ProductModel {
     description: json['description'] as String?,
     coverPictureUrl: json['coverPictureUrl'] as String?,
     productPictures: _parseProductPictures(json['productPictures']),
-    price: _toDouble(json['price']),
-    rating: _toDouble(json['rating']) ?? 0,
-    reviewsCount: _toInt(json['reviewsCount']) ?? 0,
-    discountPercentage: _toDouble(json['discountPercentage']) ?? 0,
-    stock: _toInt(json['stock']) ?? 0,
+    price: parseDoubleOrNull(json['price']),
+    rating: parseDoubleOrNull(json['rating']) ?? 0,
+    reviewsCount: parseIntOrNull(json['reviewsCount']) ?? 0,
+    discountPercentage: parseDoubleOrNull(json['discountPercentage']) ?? 0,
+    stock: parseIntOrNull(json['stock']) ?? 0,
     color: (json['color'] as String?)?.trim(),
     categories: _parseCategories(json['categories']),
   );
@@ -94,19 +96,6 @@ List<String> resolveProductPictures(
 List<String> _parseProductPictures(dynamic value) {
   if (value is! List) return const <String>[];
   return value.whereType<String>().toList(growable: false);
-}
-
-double? _toDouble(dynamic value) {
-  if (value is num) return value.toDouble();
-  if (value is String) return double.tryParse(value);
-  return null;
-}
-
-int? _toInt(dynamic value) {
-  if (value is int) return value;
-  if (value is num) return value.round();
-  if (value is String) return int.tryParse(value);
-  return null;
 }
 
 List<String> _parseCategories(dynamic value) {

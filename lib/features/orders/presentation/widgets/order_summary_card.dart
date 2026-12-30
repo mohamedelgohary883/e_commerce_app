@@ -2,8 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/utils/money.dart';
 import 'package:e_commerce_app/features/orders/domain/order_model.dart';
-import 'package:e_commerce_app/features/orders/presentation/order_formatters.dart';
 import 'package:flutter/material.dart';
 
 const double _cardPadding = 16;

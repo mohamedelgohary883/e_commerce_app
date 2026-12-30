@@ -21,5 +21,3 @@ String formatOrderDate(DateTime value) {
   return '${value.day} ${_months[value.month - 1]} ${value.year}'
       ' · $hour12:$minute $period';
 }
-
-String formatMoney(double amount) => '\$${amount.toStringAsFixed(2)}';

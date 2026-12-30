@@ -3,10 +3,6 @@ abstract final class AppSpacing {
   static const double pageHorizontal = 20;
   static const double pageBottom = 16;
   static const double productGridGap = 12;
-  static const double cartListGap = 10;
-  static const double cartItemPadding = 10;
-  static const double summaryCardPadding = 16;
-  static const double summaryRowGap = 12;
   static const double formFieldGap = 16;
   static const double labelToInputGap = 6;
   static const double inputHorizontalPadding = 14;
@@ -90,11 +86,9 @@ abstract final class AppSpacing {
   static const double profileAvatarSize = 56;
   static const double profileAvatarGap = 14;
   static const double profileMenuRowHeight = 56;
-  static const double profileMenuRowGap = 10;
   static const double profileMenuHorizontalPadding = 14;
   static const double profileMenuIconGap = 12;
   static const double profileSignInTopGap = 16;
-  static const double signOutTopGap = 20;
 
   // Product details.
   static const double detailTopGap = 12;
@@ -125,7 +119,6 @@ abstract final class AppRadii {
   static const double input = 12;
   static const double quantity = 12;
   static const double card = 16;
-  static const double summary = 16;
   static const double profile = 16;
   static const double cartThumbnail = 12;
   static const double cartStepper = 10;
@@ -142,7 +135,6 @@ abstract final class AppRadii {
 /// Shopora design-system component-size tokens.
 abstract final class AppSizes {
   static const double borderWidth = 1;
-  static const double screenHeaderMinHeight = 56;
   static const double buttonMinHeight = 48;
   static const double inputMinHeight = 48;
   static const double authBackButtonSize = 44;
@@ -180,8 +172,6 @@ abstract final class AppSizes {
   static const double notificationIconSize = 40;
   static const double productHeartIconSize = 22;
   static const double productAddIconSize = 14;
-  static const double cartThumbnail = 66;
-  static const double badgeMinSize = 18;
   static const double bottomNavItemMinHeight = 51;
   static const double bottomNavActivePillWidth = 44;
   static const double bottomNavActivePillHeight = 26;

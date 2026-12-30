@@ -53,9 +53,6 @@ final class ProductSuccess extends ProductState {
   final String? partialMessage;
 
   bool get isPartial => partialMessage != null;
-
-  bool get hasActiveFilters =>
-      selectedCategory != null || searchQuery.isNotEmpty;
 }
 
 final class ProductFailure extends ProductState {

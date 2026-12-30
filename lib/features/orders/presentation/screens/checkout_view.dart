@@ -1,6 +1,7 @@
 import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
+import 'package:e_commerce_app/core/utils/money.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
 import 'package:e_commerce_app/core/widgets/shopora_empty_state.dart';
 import 'package:e_commerce_app/core/widgets/shopora_page_header.dart';
@@ -10,7 +11,6 @@ import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_
 import 'package:e_commerce_app/features/notifications/presentation/cubit/notifications_cubit/notifications_cubit.dart';
 import 'package:e_commerce_app/features/orders/domain/order_model.dart';
 import 'package:e_commerce_app/features/orders/presentation/cubit/orders_cubit/orders_cubit.dart';
-import 'package:e_commerce_app/features/orders/presentation/order_formatters.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/checkout_delivery_form.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/checkout_payment_card.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/order_section_label.dart';

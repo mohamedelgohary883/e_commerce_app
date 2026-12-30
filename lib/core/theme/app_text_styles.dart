@@ -144,14 +144,6 @@ abstract final class AppTextStyles {
     color: AppColors.onPine,
   );
 
-  /// Tag pill: DM Sans 12/700 with wide tracking (0.12em).
-  static TextStyle get tag => TextStyle(
-    fontFamily: fontFamilyBody,
-    fontSize: 12,
-    letterSpacing: 1.44,
-    fontWeight: FontWeight.w700,
-  );
-
   // Home.
   static TextStyle get bannerEyebrow => TextStyle(
     fontFamily: fontFamilyBody,
