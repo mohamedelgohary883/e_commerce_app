@@ -1,6 +1,7 @@
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/utils/motion.dart';
 import 'package:e_commerce_app/features/catalog/presentation/product_categories.dart';
 import 'package:flutter/material.dart';
 
@@ -118,32 +119,45 @@ class _CategoryChip extends StatelessWidget {
         : AppColors.card;
     final Color foregroundColor = selected ? AppColors.onPine : AppColors.ink;
     final Color borderColor = selected ? AppColors.pineSurface : AppColors.line;
+    final Duration duration = reduceMotion(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 200);
 
     return Semantics(
       button: true,
       selected: selected,
-      child: Material(
-        color: backgroundColor,
-        shape: StadiumBorder(
-          side: BorderSide(color: borderColor, width: AppSizes.borderWidth),
+      child: AnimatedContainer(
+        duration: duration,
+        curve: Curves.easeOut,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+          border: Border.all(color: borderColor, width: AppSizes.borderWidth),
         ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const StadiumBorder(),
-          child: Container(
-            height: AppSizes.categoryChipHeight,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.categoryChipHorizontalPadding,
-            ),
-            child: Center(
-              widthFactor: 1,
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.label.copyWith(color: foregroundColor),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            customBorder: const StadiumBorder(),
+            child: Container(
+              height: AppSizes.categoryChipHeight,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.categoryChipHorizontalPadding,
+              ),
+              child: Center(
+                widthFactor: 1,
+                child: AnimatedDefaultTextStyle(
+                  duration: duration,
+                  curve: Curves.easeOut,
+                  style: AppTextStyles.label.copyWith(color: foregroundColor),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
             ),
           ),

@@ -1,17 +1,11 @@
-import 'package:e_commerce_app/app/di/injection.dart';
+import 'dart:async';
+
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
-import 'package:e_commerce_app/core/theme/app_text_styles.dart';
-import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/home_banner.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/home_category_chips.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/home_collection_header.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/home_header.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_product_grid.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_product_states.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/home_search_bar.dart';
-import 'package:e_commerce_app/features/catalog/presentation/widgets/home_sort_sheet.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/home_top_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -23,8 +17,9 @@ class HomeViewBody extends StatefulWidget {
 }
 
 class _HomeViewBodyState extends State<HomeViewBody> {
-  final GlobalKey _sectionKey = GlobalKey();
   final TextEditingController _searchController = TextEditingController();
+  bool _gridEntranceDone = false;
+  Timer? _gridEntranceTimer;
 
   @override
   void initState() {
@@ -34,46 +29,23 @@ class _HomeViewBodyState extends State<HomeViewBody> {
 
   @override
   void dispose() {
+    _gridEntranceTimer?.cancel();
     _searchController.dispose();
     super.dispose();
   }
 
-  void _scrollToCollection() {
-    final BuildContext? sectionContext = _sectionKey.currentContext;
-    if (sectionContext == null) return;
-    Scrollable.ensureVisible(
-      sectionContext,
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutCubic,
-      alignment: 0.05,
-    );
+  void _scheduleGridEntranceEnd() {
+    if (_gridEntranceTimer != null || _gridEntranceDone) return;
+    _gridEntranceTimer = Timer(const Duration(milliseconds: 380), () {
+      if (!mounted) return;
+      setState(() => _gridEntranceDone = true);
+    });
   }
-
-  String _greeting() {
-    final String? displayName = getIt<AuthRepo>().currentUserDisplayName
-        ?.trim();
-    if (displayName == null || displayName.isEmpty) return 'Hello.';
-    final String firstName = displayName.split(RegExp(r'\s+')).first;
-    return 'Hello, $firstName.';
-  }
-
-  String _piecesLabel(int count) => '$count ${count == 1 ? 'piece' : 'pieces'}';
 
   void _clearFilters() {
     FocusScope.of(context).unfocus();
     _searchController.clear();
     context.read<ProductCubit>().clearFilters();
-  }
-
-  Future<void> _openSortSheet(ProductSort selected) async {
-    FocusScope.of(context).unfocus();
-    final ProductSort? picked = await showHomeSortSheet(
-      context: context,
-      selected: selected,
-    );
-    if (picked != null && mounted) {
-      context.read<ProductCubit>().selectSort(picked);
-    }
   }
 
   @override
@@ -85,74 +57,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
         child: CustomScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.pageHorizontal,
-                  AppSpacing.homeHeaderTopGap,
-                  AppSpacing.pageHorizontal,
-                  0,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const HomeHeader(),
-                    const SizedBox(height: AppSpacing.homeGreetingTopGap),
-                    Text(_greeting(), style: AppTextStyles.homeGreeting),
-                    Text(
-                      'Considered accessories for every day.',
-                      style: AppTextStyles.muted,
-                    ),
-                    const SizedBox(height: AppSpacing.homeSearchTopGap),
-                    HomeSearchBar(
-                      controller: _searchController,
-                      onQueryChanged: (query) =>
-                          context.read<ProductCubit>().setSearchQuery(query),
-                      onSubmitted: (query) =>
-                          context.read<ProductCubit>().applySearchNow(query),
-                      onCleared: () =>
-                          context.read<ProductCubit>().clearSearch(),
-                    ),
-                    const SizedBox(height: AppSpacing.homeChipsTopGap),
-                    BlocBuilder<ProductCubit, ProductState>(
-                      builder: (context, state) {
-                        final ProductSuccess? success = state is ProductSuccess
-                            ? state
-                            : null;
-                        return HomeCategoryChips(
-                          categories: success?.categories ?? const <String>[],
-                          selectedCategory: success?.selectedCategory,
-                          onSelected: (category) {
-                            FocusScope.of(context).unfocus();
-                            context.read<ProductCubit>().selectCategory(
-                              category,
-                            );
-                          },
-                        );
-                      },
-                    ),
-                    const SizedBox(height: AppSpacing.homeBannerTopGap),
-                    HomeBanner(onExplore: _scrollToCollection),
-                    const SizedBox(height: AppSpacing.homeSectionTopGap),
-                    BlocBuilder<ProductCubit, ProductState>(
-                      builder: (context, state) {
-                        if (state is! ProductSuccess) {
-                          return HomeCollectionHeader(key: _sectionKey);
-                        }
-                        return HomeCollectionHeader(
-                          key: _sectionKey,
-                          countLabel: _piecesLabel(
-                            state.visibleProducts.length,
-                          ),
-                          onSort: () => _openSortSheet(state.sort),
-                          partialMessage: state.partialMessage,
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            HomeTopSection(searchController: _searchController),
             const SliverToBoxAdapter(
               child: SizedBox(height: AppSpacing.homeGridTopGap),
             ),
@@ -160,7 +65,12 @@ class _HomeViewBodyState extends State<HomeViewBody> {
               builder: (context, state) {
                 if (state is ProductSuccess &&
                     state.visibleProducts.isNotEmpty) {
-                  return HomeProductGrid(products: state.visibleProducts);
+                  final bool animate = !_gridEntranceDone;
+                  if (animate) _scheduleGridEntranceEnd();
+                  return HomeProductGrid(
+                    products: state.visibleProducts,
+                    animate: animate,
+                  );
                 }
                 return SliverPadding(
                   padding: const EdgeInsets.fromLTRB(
