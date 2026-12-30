@@ -99,7 +99,11 @@ class _ProductDetailsViewBodyState extends State<ProductDetailsViewBody> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ProductDetailsTopBar(onBack: widget.onBack, showFavorite: true),
+              ProductDetailsTopBar(
+                onBack: widget.onBack,
+                favoriteProductId: product.id ?? '',
+                favoriteProductName: product.name ?? '',
+              ),
               const SizedBox(height: AppSpacing.detailHeaderToImageGap),
               ProductDetailsImageHeader(productModel: product),
               const SizedBox(height: AppSpacing.detailImageToInfoGap),

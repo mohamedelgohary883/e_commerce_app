@@ -12,6 +12,7 @@ import 'package:e_commerce_app/features/catalog/data/repositories/product_repo_i
 import 'package:e_commerce_app/features/catalog/domain/repositories/product_repo.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_details_cubit/product_details_cubit.dart';
+import 'package:e_commerce_app/features/favorites/presentation/cubit/favorites_cubit/favorites_cubit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -49,6 +50,7 @@ Future<void> init() async {
   getIt.registerSingleton<AuthRepo>(AuthRepoImpl(getIt()));
   getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt<AuthRepo>()));
 
-  // Cart
-  getIt.registerSingleton<CartCubit>(CartCubit());
+  // Cart and favorites
+  getIt.registerSingleton<CartCubit>(CartCubit(getIt()));
+  getIt.registerSingleton<FavoritesCubit>(FavoritesCubit(getIt()));
 }

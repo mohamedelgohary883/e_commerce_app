@@ -4,6 +4,7 @@ import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
+import 'package:e_commerce_app/features/favorites/presentation/widgets/favorite_toggle_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,9 @@ class ProductItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const double heartInset =
+        AppSpacing.productCardInset -
+        (AppSizes.iconTouchTarget - AppSizes.visualChip) / 2;
     return Container(
       decoration: BoxDecoration(
         color: AppColors.card,
@@ -47,10 +51,16 @@ class ProductItem extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const Positioned(
-                      top: AppSpacing.productCardInset,
-                      right: AppSpacing.productCardInset,
-                      child: _HeartChip(),
+                    Positioned(
+                      top: heartInset,
+                      right: heartInset,
+                      child: FavoriteToggleButton(
+                        productId: productModel.id ?? '',
+                        productName: productModel.name ?? '',
+                        visualSize: AppSizes.visualChip,
+                        iconSize: AppSizes.productHeartIconSize,
+                        backgroundColor: AppColors.ivory,
+                      ),
                     ),
                   ],
                 ),
@@ -98,30 +108,6 @@ class ProductItem extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HeartChip extends StatelessWidget {
-  const _HeartChip();
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox.square(
-      dimension: AppSizes.visualChip,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.ivory,
-          shape: BoxShape.circle,
-        ),
-        child: Center(
-          child: Icon(
-            Icons.favorite_border,
-            size: AppSizes.productHeartIconSize,
-            color: AppColors.ink,
           ),
         ),
       ),
