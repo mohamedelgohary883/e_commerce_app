@@ -11,7 +11,7 @@ void showShoporaToast(BuildContext context, String message) {
       content: Text(
         message,
         textAlign: TextAlign.center,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: AppTextStyles.fontFamilyBody,
           fontSize: 14,
           fontWeight: FontWeight.w600,

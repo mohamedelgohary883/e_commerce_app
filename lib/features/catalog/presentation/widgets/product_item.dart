@@ -42,8 +42,8 @@ class ProductItem extends StatelessWidget {
                       imageUrl: productModel.coverPictureUrl ?? '',
                       fit: BoxFit.cover,
                       placeholder: (context, url) =>
-                          const ColoredBox(color: AppColors.imagePlaceholder),
-                      errorWidget: (context, url, error) => const ColoredBox(
+                          ColoredBox(color: AppColors.imagePlaceholder),
+                      errorWidget: (context, url, error) => ColoredBox(
                         color: AppColors.imagePlaceholder,
                         child: Icon(
                           Icons.image_not_supported_outlined,
@@ -133,7 +133,7 @@ class _AddToCartButton extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onPressed,
-        child: const SizedBox.square(
+        child: SizedBox.square(
           dimension: AppSizes.iconTouchTarget,
           child: Center(
             child: SizedBox.square(
@@ -141,7 +141,7 @@ class _AddToCartButton extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: AppColors.mint,
-                  borderRadius: BorderRadius.all(
+                  borderRadius: const BorderRadius.all(
                     Radius.circular(AppRadii.addButton),
                   ),
                 ),

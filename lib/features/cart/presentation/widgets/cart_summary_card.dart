@@ -36,8 +36,8 @@ class CartSummaryCard extends StatelessWidget {
               _SummaryRow(label: 'Subtotal', value: total),
               const SizedBox(height: AppSpacing.cartSummaryRowGap),
               const _SummaryRow(label: 'Delivery', value: 'Free'),
-              const Padding(
-                padding: EdgeInsets.symmetric(
+              Padding(
+                padding: const EdgeInsets.symmetric(
                   vertical: AppSpacing.cartDividerVerticalGap,
                 ),
                 child: Divider(
@@ -78,26 +78,26 @@ class _SummaryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     const String family = AppTextStyles.fontFamilyBody;
     final TextStyle labelStyle = isTotal
-        ? const TextStyle(
+        ? TextStyle(
             fontFamily: family,
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.ink,
           )
-        : const TextStyle(
+        : TextStyle(
             fontFamily: family,
             fontSize: 14,
             fontWeight: FontWeight.w400,
             color: AppColors.muted,
           );
     final TextStyle valueStyle = isTotal
-        ? const TextStyle(
+        ? TextStyle(
             fontFamily: family,
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.pine,
           )
-        : const TextStyle(
+        : TextStyle(
             fontFamily: family,
             fontSize: 14,
             fontWeight: FontWeight.w400,

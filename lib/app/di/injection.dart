@@ -5,6 +5,7 @@ import 'package:e_commerce_app/features/auth/data/datasources/auth_data_source.d
 import 'package:e_commerce_app/features/auth/data/datasources/auth_data_source_impl.dart';
 import 'package:e_commerce_app/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
+import 'package:e_commerce_app/core/theme/theme_controller.dart';
 import 'package:e_commerce_app/features/auth/presentation/cubit/auth_cubit/auth_cubit.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:e_commerce_app/features/catalog/data/datasources/product_data_source.dart';
@@ -29,6 +30,7 @@ Future<void> init() async {
   getIt.registerSingleton<LocalStorageService>(
     LocalStorageServiceImpl(getIt()),
   );
+  ThemeController.instance.attachStorage(getIt<LocalStorageService>());
 
   // Network
   final dio = Dio();

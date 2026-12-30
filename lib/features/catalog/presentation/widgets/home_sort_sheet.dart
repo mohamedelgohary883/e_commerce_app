@@ -55,7 +55,7 @@ class HomeSortSheet extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(8, 8, 0, 10),
               child: Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text('Sort by', style: AppTextStyles.sectionHeading),
                   ),
                   IconButton(
@@ -70,7 +70,7 @@ class HomeSortSheet extends StatelessWidget {
                       minimumSize: const Size.square(36),
                       padding: EdgeInsets.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      shape: const CircleBorder(
+                      shape: CircleBorder(
                         side: BorderSide(
                           color: AppColors.line,
                           width: AppSizes.borderWidth,
@@ -142,7 +142,7 @@ class _SortOptionTile extends StatelessWidget {
                     ),
                   ),
                   if (selected)
-                    const Icon(
+                    Icon(
                       Icons.check_rounded,
                       size: 20,
                       color: AppColors.pine,

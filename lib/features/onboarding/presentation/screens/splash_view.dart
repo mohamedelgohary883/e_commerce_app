@@ -64,10 +64,10 @@ class _SplashViewState extends State<SplashView> {
                   style: AppTextStyles.muted,
                 ),
                 const SizedBox(height: AppSpacing.splashLoaderTopGap),
-                const SizedBox.square(
+                SizedBox.square(
                   dimension: AppSizes.loadingIndicatorSize,
                   child: CircularProgressIndicator(
-                    strokeWidth: 2,
+                    strokeWidth: AppSizes.loadingIndicatorStrokeWidth,
                     color: AppColors.emerald,
                   ),
                 ),

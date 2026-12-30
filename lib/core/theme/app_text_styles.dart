@@ -1,13 +1,13 @@
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:flutter/painting.dart';
 
-/// Shopora design-system typography tokens.
+/// Shopora design-system typography tokens, resolved from the active palette.
 abstract final class AppTextStyles {
   static const String fontFamilyBody = 'DM Sans';
   static const String fontFamilyDisplay = 'Playfair Display';
 
   /// Welcome H1: Playfair Display 39/500, height 1.0, tracking -1.56.
-  static const TextStyle welcomeHeading = TextStyle(
+  static TextStyle get welcomeHeading => TextStyle(
     fontFamily: fontFamilyDisplay,
     fontSize: 39,
     height: 1.0,
@@ -17,7 +17,7 @@ abstract final class AppTextStyles {
   );
 
   /// Screen/auth H1: Playfair Display 34/500, height 1.25, tracking -1.36.
-  static const TextStyle screenHeading = TextStyle(
+  static TextStyle get screenHeading => TextStyle(
     fontFamily: fontFamilyDisplay,
     fontSize: 34,
     height: 1.25,
@@ -27,17 +27,17 @@ abstract final class AppTextStyles {
   );
 
   /// Brand wordmark: Playfair Display 30/600, height 1.0, tracking -1.65.
-  static const TextStyle brandWordmark = TextStyle(
+  static TextStyle get brandWordmark => TextStyle(
     fontFamily: fontFamilyDisplay,
     fontSize: 30,
     height: 1.0,
     letterSpacing: -1.65,
     fontWeight: FontWeight.w600,
-    color: AppColors.ink,
+    color: AppColors.brandWordmark,
   );
 
   /// Product detail name: Playfair Display 30.
-  static const TextStyle productDetailName = TextStyle(
+  static TextStyle get productDetailName => TextStyle(
     fontFamily: fontFamilyDisplay,
     fontSize: 30,
     fontWeight: FontWeight.w500,
@@ -45,7 +45,7 @@ abstract final class AppTextStyles {
   );
 
   /// Eyebrow caps: DM Sans 14/600, tracking 1.68, gold.
-  static const TextStyle eyebrow = TextStyle(
+  static TextStyle get eyebrow => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
@@ -55,7 +55,7 @@ abstract final class AppTextStyles {
   );
 
   /// Base body text: DM Sans 14/400, height 1.5, ink.
-  static const TextStyle body = TextStyle(
+  static TextStyle get body => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
@@ -64,7 +64,7 @@ abstract final class AppTextStyles {
   );
 
   /// Secondary body text: DM Sans 14/500, height 1.5, muted.
-  static const TextStyle secondary = TextStyle(
+  static TextStyle get secondary => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
@@ -73,7 +73,7 @@ abstract final class AppTextStyles {
   );
 
   /// Muted paragraph text: DM Sans 14/400, height 1.625, muted.
-  static const TextStyle muted = TextStyle(
+  static TextStyle get muted => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.625,
@@ -81,17 +81,17 @@ abstract final class AppTextStyles {
     color: AppColors.muted,
   );
 
-  /// Buttons: DM Sans 14/600, white.
-  static const TextStyle button = TextStyle(
+  /// Buttons: DM Sans 14/600, on-accent white.
+  static TextStyle get button => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
     fontWeight: FontWeight.w600,
-    color: AppColors.card,
+    color: AppColors.onAccent,
   );
 
   /// Product card price: DM Sans 14/600, pine.
-  static const TextStyle price = TextStyle(
+  static TextStyle get price => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
@@ -100,7 +100,7 @@ abstract final class AppTextStyles {
   );
 
   /// Product name: DM Sans 14/600, height 1.375, tracking -0.42, ink.
-  static const TextStyle productName = TextStyle(
+  static TextStyle get productName => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.375,
@@ -110,7 +110,7 @@ abstract final class AppTextStyles {
   );
 
   /// Labels: DM Sans 14/600, ink.
-  static const TextStyle label = TextStyle(
+  static TextStyle get label => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
@@ -119,7 +119,7 @@ abstract final class AppTextStyles {
   );
 
   /// Inactive bottom-nav label: DM Sans 14/500, muted.
-  static const TextStyle navInactive = TextStyle(
+  static TextStyle get navInactive => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
@@ -128,7 +128,7 @@ abstract final class AppTextStyles {
   );
 
   /// Active bottom-nav label: DM Sans 14/700, pine.
-  static const TextStyle navActive = TextStyle(
+  static TextStyle get navActive => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 14,
     height: 1.5,
@@ -136,16 +136,16 @@ abstract final class AppTextStyles {
     color: AppColors.pine,
   );
 
-  /// Badge: DM Sans 12/700, white, on an emerald pill.
-  static const TextStyle badge = TextStyle(
+  /// Badge: DM Sans 12/700, on-pine cream, on an emerald pill.
+  static TextStyle get badge => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 12,
     fontWeight: FontWeight.w700,
-    color: AppColors.card,
+    color: AppColors.onPine,
   );
 
   /// Tag pill: DM Sans 12/700 with wide tracking (0.12em).
-  static const TextStyle tag = TextStyle(
+  static TextStyle get tag => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 12,
     letterSpacing: 1.44,
@@ -153,7 +153,7 @@ abstract final class AppTextStyles {
   );
 
   // Home.
-  static const TextStyle bannerEyebrow = TextStyle(
+  static TextStyle get bannerEyebrow => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 11,
     height: 1.4,
@@ -161,35 +161,35 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w600,
     color: AppColors.bannerAccent,
   );
-  static const TextStyle bannerTitle = TextStyle(
+  static TextStyle get bannerTitle => TextStyle(
     fontFamily: fontFamilyDisplay,
     fontSize: 26,
     height: 1.23,
     fontWeight: FontWeight.w500,
     color: AppColors.bannerText,
   );
-  static const TextStyle bannerLink = TextStyle(
+  static TextStyle get bannerLink => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 13,
     height: 1.5,
     fontWeight: FontWeight.w600,
     color: AppColors.bannerText,
   );
-  static const TextStyle sectionHeading = TextStyle(
+  static TextStyle get sectionHeading => TextStyle(
     fontFamily: fontFamilyDisplay,
     fontSize: 24,
     height: 1.3,
     fontWeight: FontWeight.w500,
     color: AppColors.ink,
   );
-  static const TextStyle sectionCount = TextStyle(
+  static TextStyle get sectionCount => TextStyle(
     fontFamily: fontFamilyBody,
     fontSize: 13,
     height: 1.5,
     fontWeight: FontWeight.w400,
     color: AppColors.muted,
   );
-  static const TextStyle homeGreeting = TextStyle(
+  static TextStyle get homeGreeting => TextStyle(
     fontFamily: fontFamilyDisplay,
     fontSize: 34,
     height: 1.25,

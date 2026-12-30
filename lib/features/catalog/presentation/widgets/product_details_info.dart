@@ -61,7 +61,7 @@ class _RatingLine extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(
+        Icon(
           Icons.star_rounded,
           size: AppSizes.productDetailRatingIconSize,
           color: AppColors.gold,
@@ -113,7 +113,7 @@ String _metaText(ProductModel productModel) {
   return parts.join(' · ');
 }
 
-const TextStyle _priceStyle = TextStyle(
+TextStyle get _priceStyle => TextStyle(
   fontFamily: AppTextStyles.fontFamilyBody,
   fontSize: 22,
   height: 1.25,
@@ -121,7 +121,7 @@ const TextStyle _priceStyle = TextStyle(
   color: AppColors.pine,
 );
 
-const TextStyle _oldPriceStyle = TextStyle(
+TextStyle get _oldPriceStyle => TextStyle(
   fontFamily: AppTextStyles.fontFamilyBody,
   fontSize: 14,
   fontWeight: FontWeight.w400,
@@ -130,7 +130,7 @@ const TextStyle _oldPriceStyle = TextStyle(
   decorationColor: AppColors.muted,
 );
 
-const TextStyle _metaStyle = TextStyle(
+TextStyle get _metaStyle => TextStyle(
   fontFamily: AppTextStyles.fontFamilyBody,
   fontSize: 13,
   height: 1.5,

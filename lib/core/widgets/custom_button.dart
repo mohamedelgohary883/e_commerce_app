@@ -20,7 +20,7 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color foregroundColor = onPressed == null
         ? AppColors.muted
-        : AppColors.card;
+        : AppColors.onAccent;
 
     final Widget child;
     if (isLoading) {

@@ -34,7 +34,7 @@ class ShoporaEmptyState extends StatelessWidget {
             Container(
               width: AppSpacing.emptyCircleSize,
               height: AppSpacing.emptyCircleSize,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.mint,
                 shape: BoxShape.circle,
               ),

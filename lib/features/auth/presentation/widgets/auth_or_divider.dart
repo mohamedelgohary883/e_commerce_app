@@ -11,7 +11,7 @@ class AuthOrDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           child: Divider(
             color: AppColors.line,
             thickness: AppSizes.borderWidth,
@@ -24,7 +24,7 @@ class AuthOrDivider extends StatelessWidget {
           ),
           child: Text('or', style: AppTextStyles.muted),
         ),
-        const Expanded(
+        Expanded(
           child: Divider(
             color: AppColors.line,
             thickness: AppSizes.borderWidth,

@@ -7,6 +7,8 @@ abstract class LocalStorageService {
   Future<void> setFavoriteProductIds(List<String> productIds);
   String? getCartSnapshot();
   Future<void> setCartSnapshot(String snapshot);
+  bool isDarkMode();
+  Future<void> setDarkMode(bool isDark);
 }
 
 class LocalStorageServiceImpl implements LocalStorageService {
@@ -16,6 +18,7 @@ class LocalStorageServiceImpl implements LocalStorageService {
   static const _onboardingKey = 'onboarding_seen';
   static const _favoritesKey = 'shopora_favorite_product_ids_v1';
   static const _cartKey = 'shopora_cart_snapshot_v1';
+  static const _themeKey = 'shopora_theme_mode_v1';
 
   @override
   Future<void> setOnboardingSeen() => prefs.setBool(_onboardingKey, true);
@@ -51,5 +54,19 @@ class LocalStorageServiceImpl implements LocalStorageService {
   @override
   Future<void> setCartSnapshot(String snapshot) async {
     await prefs.setString(_cartKey, snapshot);
+  }
+
+  @override
+  bool isDarkMode() {
+    try {
+      return prefs.getString(_themeKey) == 'dark';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<void> setDarkMode(bool isDark) async {
+    await prefs.setString(_themeKey, isDark ? 'dark' : 'light');
   }
 }

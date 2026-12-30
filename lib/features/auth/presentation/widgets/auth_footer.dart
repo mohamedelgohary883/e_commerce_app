@@ -28,7 +28,7 @@ class AuthFooter extends StatelessWidget {
         AuthLinkButton(
           label: actionLabel,
           onPressed: onPressed,
-          color: AppColors.emerald,
+          color: AppColors.emeraldText,
           underline: true,
           alignment: Alignment.topCenter,
         ),

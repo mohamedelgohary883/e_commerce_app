@@ -58,7 +58,7 @@ class _BackButton extends StatelessWidget {
       child: IconButton(
         onPressed: onPressed,
         tooltip: 'Back',
-        icon: const Icon(
+        icon: Icon(
           Icons.arrow_back_ios_new,
           size: 18,
           color: AppColors.ink,

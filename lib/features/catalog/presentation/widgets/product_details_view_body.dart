@@ -61,7 +61,7 @@ class _ProductDetailsViewBodyState extends State<ProductDetailsViewBody> {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        content: const Text(
+        content: Text(
           'Added to cart',
           textAlign: TextAlign.center,
           style: TextStyle(

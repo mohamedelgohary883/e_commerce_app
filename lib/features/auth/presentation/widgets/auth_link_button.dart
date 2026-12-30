@@ -9,23 +9,24 @@ class AuthLinkButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = AppColors.pine,
+    this.color,
     this.underline = false,
     this.alignment = Alignment.center,
   });
 
   final String label;
   final VoidCallback? onPressed;
-  final Color color;
+  final Color? color;
   final bool underline;
   final AlignmentGeometry alignment;
 
   @override
   Widget build(BuildContext context) {
+    final Color resolvedColor = color ?? AppColors.pine;
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
-        foregroundColor: color,
+        foregroundColor: resolvedColor,
         alignment: alignment,
         minimumSize: const Size.square(AppSizes.textButtonTarget),
         padding: EdgeInsets.zero,
@@ -34,9 +35,9 @@ class AuthLinkButton extends StatelessWidget {
       child: Text(
         label,
         style: AppTextStyles.label.copyWith(
-          color: color,
+          color: resolvedColor,
           decoration: underline ? TextDecoration.underline : null,
-          decorationColor: color,
+          decorationColor: resolvedColor,
         ),
       ),
     );

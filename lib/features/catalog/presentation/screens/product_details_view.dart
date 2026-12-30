@@ -45,7 +45,7 @@ class ProductDetailsView extends StatelessWidget {
         }
         return _DetailsStatusView(
           onBack: () => _goBack(context),
-          child: const SizedBox.square(
+          child: SizedBox.square(
             dimension: AppSizes.loadingIndicatorSize,
             child: CircularProgressIndicator(
               strokeWidth: AppSizes.loadingIndicatorStrokeWidth,

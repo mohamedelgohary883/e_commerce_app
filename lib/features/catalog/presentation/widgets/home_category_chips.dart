@@ -113,9 +113,11 @@ class _CategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color backgroundColor = selected ? AppColors.pine : AppColors.card;
-    final Color foregroundColor = selected ? AppColors.card : AppColors.ink;
-    final Color borderColor = selected ? AppColors.pine : AppColors.line;
+    final Color backgroundColor = selected
+        ? AppColors.pineSurface
+        : AppColors.card;
+    final Color foregroundColor = selected ? AppColors.onPine : AppColors.ink;
+    final Color borderColor = selected ? AppColors.pineSurface : AppColors.line;
 
     return Semantics(
       button: true,

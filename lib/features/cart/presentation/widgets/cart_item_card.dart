@@ -26,13 +26,15 @@ class CartItemCard extends StatelessWidget {
     final String imageUrl = product.coverPictureUrl?.trim() ?? '';
     final String name = product.name?.trim() ?? '';
     final double price = product.price ?? 0;
-    const Widget placeholder = ColoredBox(color: AppColors.imagePlaceholder);
+    final Widget placeholder = ColoredBox(
+      color: AppColors.imagePlaceholder,
+    );
 
     return Material(
       color: AppColors.card,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadii.card),
-        side: const BorderSide(
+        side: BorderSide(
           color: AppColors.line,
           width: AppSizes.borderWidth,
         ),
@@ -86,7 +88,7 @@ class CartItemCard extends StatelessWidget {
                             ),
                             minimumSize: const Size(0, 28),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            textStyle: const TextStyle(
+                            textStyle: TextStyle(
                               fontFamily: AppTextStyles.fontFamilyBody,
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

@@ -18,7 +18,7 @@ class AuthBackButton extends StatelessWidget {
       ),
       child: IconButton(
         onPressed: onPressed,
-        icon: const Icon(Icons.arrow_back, color: AppColors.ink),
+        icon: Icon(Icons.arrow_back, color: AppColors.ink),
         padding: EdgeInsets.zero,
         constraints: const BoxConstraints.tightFor(
           width: AppSizes.authBackButtonSize,

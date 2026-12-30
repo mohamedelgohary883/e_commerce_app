@@ -14,8 +14,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
-  static GoRouter router = GoRouter(
-    initialLocation: '/splash',
+  /// Factory for the app's navigator graph; the app rebuilds it when the
+  /// theme changes so const subtrees pick up the new palette too.
+  static GoRouter Function(String initialLocation) buildRouter = _create;
+
+  static GoRouter _create(String initialLocation) => GoRouter(
+    initialLocation: initialLocation,
     routes: [
       GoRoute(path: '/splash', builder: (context, state) => const SplashView()),
       GoRoute(

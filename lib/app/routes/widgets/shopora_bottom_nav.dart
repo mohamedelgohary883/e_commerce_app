@@ -38,7 +38,7 @@ class ShoporaBottomNav extends StatelessWidget {
     });
 
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.bottomNavSurface,
         border: Border(
           top: BorderSide(color: AppColors.line, width: AppSizes.borderWidth),
@@ -174,8 +174,8 @@ class _CartBadge extends StatelessWidget {
     return SizedBox.square(
       dimension: AppSizes.navBadgeSize,
       child: DecoratedBox(
-        decoration: const BoxDecoration(
-          color: AppColors.pine,
+        decoration: BoxDecoration(
+          color: AppColors.pineSurface,
           shape: BoxShape.circle,
         ),
         child: Padding(
@@ -184,12 +184,12 @@ class _CartBadge extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTextStyles.fontFamilyBody,
                 fontSize: 10,
                 height: 1,
                 fontWeight: FontWeight.w700,
-                color: AppColors.card,
+                color: AppColors.onPine,
               ),
             ),
           ),

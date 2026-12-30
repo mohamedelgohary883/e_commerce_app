@@ -3,6 +3,22 @@ import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
+/// Four-point Shopora brand sparkle rendered at any size.
+class SparkleGlyph extends StatelessWidget {
+  const SparkleGlyph({super.key, required this.size, required this.color});
+
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: size,
+      child: CustomPaint(painter: _SparkleGlyphPainter(color: color)),
+    );
+  }
+}
+
 /// Shopora brand mark: pine icon box with a cream four-point sparkle and wordmark.
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.iconScale = 1});
@@ -22,16 +38,11 @@ class BrandMark extends StatelessWidget {
           width: iconBoxSize,
           height: iconBoxSize,
           decoration: BoxDecoration(
-            color: AppColors.pine,
+            color: AppColors.pineSurface,
             borderRadius: BorderRadius.circular(AppRadii.brandIcon * iconScale),
           ),
           alignment: Alignment.center,
-          child: SizedBox.square(
-            dimension: glyphSize,
-            child: CustomPaint(
-              painter: _SparkleGlyphPainter(color: AppColors.brandIconGlyph),
-            ),
-          ),
+          child: SparkleGlyph(size: glyphSize, color: AppColors.brandIconGlyph),
         ),
         SizedBox(width: AppSpacing.brandMarkGap * iconScale),
         Text('Shopora', style: AppTextStyles.brandWordmark),

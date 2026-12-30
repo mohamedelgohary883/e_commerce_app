@@ -42,12 +42,12 @@ class CartQuantityStepper extends StatelessWidget {
             child: Text(
               '$quantity',
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: AppTextStyles.fontFamilyBody,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.ink,
-                fontFeatures: [FontFeature('tnum')],
+                fontFeatures: const [FontFeature('tnum')],
               ),
             ),
           ),

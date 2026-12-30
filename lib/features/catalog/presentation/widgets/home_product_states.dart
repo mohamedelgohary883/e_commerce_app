@@ -10,7 +10,7 @@ class HomeLoadingState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: SizedBox.square(
         dimension: AppSizes.loadingIndicatorSize,
         child: CircularProgressIndicator(
@@ -68,7 +68,7 @@ class HomePartialNotice extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
+          Icon(
             Icons.info_outline_rounded,
             size: 18,
             color: AppColors.error,

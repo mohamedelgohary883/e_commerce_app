@@ -14,7 +14,9 @@ class ProductDetailsImageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String imageUrl = productModel.coverPictureUrl?.trim() ?? '';
-    const Widget placeholder = ColoredBox(color: AppColors.imagePlaceholder);
+    final Widget placeholder = ColoredBox(
+      color: AppColors.imagePlaceholder,
+    );
 
     return AspectRatio(
       aspectRatio: AppSizes.productDetailImageAspectRatio,
@@ -60,17 +62,17 @@ class _DiscountBadge extends StatelessWidget {
         vertical: AppSpacing.detailBadgeVerticalPadding,
       ),
       decoration: BoxDecoration(
-        color: AppColors.pine,
+        color: AppColors.pineSurface,
         borderRadius: BorderRadius.circular(AppRadii.pill),
       ),
       child: Text(
         '-${_formatDiscount(discountPercentage)}%',
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: AppTextStyles.fontFamilyBody,
           fontSize: 12,
           height: 1.3,
           fontWeight: FontWeight.w600,
-          color: AppColors.card,
+          color: AppColors.onPine,
         ),
       ),
     );

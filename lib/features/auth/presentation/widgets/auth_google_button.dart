@@ -27,7 +27,7 @@ class AuthGoogleButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.card,
           foregroundColor: AppColors.ink,
           disabledForegroundColor: AppColors.ink,
-          side: const BorderSide(
+          side: BorderSide(
             color: AppColors.line,
             width: AppSizes.borderWidth,
           ),
@@ -45,7 +45,7 @@ class AuthGoogleButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (isLoading)
-              const SizedBox.square(
+              SizedBox.square(
                 dimension: AppSizes.loadingIndicatorSize,
                 child: CircularProgressIndicator(
                   strokeWidth: AppSizes.loadingIndicatorStrokeWidth,

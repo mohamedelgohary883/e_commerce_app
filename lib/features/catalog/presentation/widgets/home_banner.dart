@@ -28,7 +28,7 @@ class HomeBanner extends StatelessWidget {
             return Stack(
               fit: StackFit.expand,
               children: [
-                const ColoredBox(color: AppColors.bannerBackground),
+                ColoredBox(color: AppColors.bannerBackground),
                 Align(
                   alignment: Alignment.centerRight,
                   child: SizedBox(
@@ -110,7 +110,7 @@ class _ExploreLink extends StatelessWidget {
                 top: AppSpacing.homeBannerLinkTopGap,
               ),
               child: DecoratedBox(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
                       color: AppColors.bannerText,
@@ -118,7 +118,7 @@ class _ExploreLink extends StatelessWidget {
                     ),
                   ),
                 ),
-                child: const Text(
+                child: Text(
                   'Explore collection',
                   maxLines: 1,
                   style: AppTextStyles.bannerLink,
