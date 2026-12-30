@@ -2,8 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
-import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
+import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/product_add_button.dart';
 import 'package:e_commerce_app/features/favorites/presentation/widgets/favorite_toggle_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -98,9 +99,9 @@ class ProductItem extends StatelessWidget {
                     Positioned(
                       right: AppSpacing.productCardAddTargetInset,
                       bottom: AppSpacing.productCardAddTargetInset,
-                      child: _AddToCartButton(
+                      child: ProductAddButton(
                         productName: productModel.name ?? '',
-                        onPressed: () =>
+                        onAdd: () =>
                             context.read<CartCubit>().addToCart(productModel),
                       ),
                     ),
@@ -108,52 +109,6 @@ class ProductItem extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AddToCartButton extends StatelessWidget {
-  const _AddToCartButton({required this.productName, required this.onPressed});
-
-  final String productName;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final String semanticLabel = productName.isEmpty
-        ? 'Add to cart'
-        : 'Add $productName to cart';
-
-    return Semantics(
-      button: true,
-      label: semanticLabel,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onPressed,
-        child: SizedBox.square(
-          dimension: AppSizes.iconTouchTarget,
-          child: Center(
-            child: SizedBox.square(
-              dimension: AppSizes.visualChip,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppColors.mint,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(AppRadii.addButton),
-                  ),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.add,
-                    size: AppSizes.productAddIconSize,
-                    color: AppColors.pine,
-                  ),
-                ),
-              ),
-            ),
           ),
         ),
       ),

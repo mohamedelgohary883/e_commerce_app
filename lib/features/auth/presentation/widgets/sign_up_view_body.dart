@@ -23,6 +23,7 @@ class SignUpViewBody extends StatelessWidget {
     required this.isPrimaryLoading,
     required this.isGoogleLoading,
     this.errorMessage,
+    this.returnToLocation,
   });
 
   final GlobalKey<FormState> formKey;
@@ -34,14 +35,19 @@ class SignUpViewBody extends StatelessWidget {
   final bool isPrimaryLoading;
   final bool isGoogleLoading;
   final String? errorMessage;
+  final String? returnToLocation;
 
   @override
   Widget build(BuildContext context) {
     final authCubit = context.read<AuthCubit>();
+    final String? from = returnToLocation;
+    final String signInLocation = (from == null || from.isEmpty)
+        ? '/sign_in_view'
+        : '/sign_in_view?from=${Uri.encodeQueryComponent(from)}';
     return AuthPageShell(
       heading: 'Create an account',
       onBack: () =>
-          context.canPop() ? context.pop() : context.go('/sign_in_view'),
+          context.canPop() ? context.pop() : context.go(signInLocation),
       child: Form(
         key: formKey,
         child: Column(
@@ -126,7 +132,7 @@ class SignUpViewBody extends StatelessWidget {
               actionLabel: 'Sign in',
               onPressed: () => context.canPop()
                   ? context.pop()
-                  : context.push('/sign_in_view'),
+                  : context.push(signInLocation),
             ),
           ],
         ),

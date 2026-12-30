@@ -27,6 +27,7 @@ class SignInViewBody extends StatelessWidget {
     this.errorMessage,
     this.successMessage,
     this.showResendVerification = false,
+    this.returnToLocation,
   });
 
   final GlobalKey<FormState> formKey;
@@ -39,10 +40,15 @@ class SignInViewBody extends StatelessWidget {
   final String? errorMessage;
   final String? successMessage;
   final bool showResendVerification;
+  final String? returnToLocation;
 
   @override
   Widget build(BuildContext context) {
     final authCubit = context.read<AuthCubit>();
+    final String? from = returnToLocation;
+    final String signUpLocation = (from == null || from.isEmpty)
+        ? '/'
+        : '/?from=${Uri.encodeQueryComponent(from)}';
     return AuthPageShell(
       heading: 'Welcome back',
       onBack: () =>
@@ -117,7 +123,13 @@ class SignInViewBody extends StatelessWidget {
             AuthFooter(
               prompt: 'New to Shopora?',
               actionLabel: 'Sign up',
-              onPressed: () => context.push('/'),
+              onPressed: () => context.push(signUpLocation),
+            ),
+            const SizedBox(height: 2),
+            AuthLinkButton(
+              label: 'Continue as guest',
+              color: AppColors.muted,
+              onPressed: () => context.go('/home_view'),
             ),
           ],
         ),

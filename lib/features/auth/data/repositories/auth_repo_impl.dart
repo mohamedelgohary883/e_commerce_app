@@ -60,6 +60,15 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
+  bool get isSignedIn {
+    final AuthUser? user = currentUser;
+    return user != null && user.emailVerified;
+  }
+
+  @override
+  AuthUser? get currentUser => remoteDataSource.currentUser;
+
+  @override
   String? get currentUserDisplayName => remoteDataSource.currentUserDisplayName;
 
   @override

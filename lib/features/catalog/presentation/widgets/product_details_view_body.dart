@@ -1,6 +1,7 @@
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/features/auth/presentation/session/auth_gate.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:e_commerce_app/features/catalog/data/models/product_model.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/product_details_bottom_bar.dart';
@@ -47,8 +48,15 @@ class _ProductDetailsViewBodyState extends State<ProductDetailsViewBody> {
     if (_quantity < _maxQuantity) setState(() => _quantity++);
   }
 
-  void _addToCart() {
+  Future<void> _addToCart() async {
     if (!_inStock) return;
+    if (!isSignedIn()) {
+      await requireSignIn(
+        context,
+        message: 'Sign in to add pieces to your cart.',
+      );
+      return;
+    }
     context.read<CartCubit>().addToCart(
       widget.productModel,
       quantity: _quantity,

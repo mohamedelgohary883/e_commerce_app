@@ -6,7 +6,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SignUpView extends StatefulWidget {
-  const SignUpView({super.key});
+  const SignUpView({super.key, this.returnToLocation});
+
+  final String? returnToLocation;
 
   @override
   State<SignUpView> createState() => _SignUpViewState();
@@ -34,10 +36,20 @@ class _SignUpViewState extends State<SignUpView> {
       create: (context) => getIt<AuthCubit>(),
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
+          final String? from = widget.returnToLocation;
+          final String query = (from == null || from.isEmpty)
+              ? ''
+              : '?from=${Uri.encodeQueryComponent(from)}';
           if (state is SignupSuccess) {
-            context.go('/sign_in_view', extra: state.email);
+            context.go('/sign_in_view$query', extra: state.email);
           } else if (state is AuthSignedIn) {
-            context.go('/home_view');
+            if (context.canPop()) {
+              context.pop();
+            } else if (from != null && from.isNotEmpty) {
+              context.go(from);
+            } else {
+              context.go('/home_view');
+            }
           }
         },
         builder: (context, state) {
@@ -52,6 +64,7 @@ class _SignUpViewState extends State<SignUpView> {
             isPrimaryLoading: loading?.operation == AuthOperation.signUp,
             isGoogleLoading: loading?.operation == AuthOperation.google,
             errorMessage: state is AuthFailure ? state.errorMessage : null,
+            returnToLocation: widget.returnToLocation,
           );
         },
       ),

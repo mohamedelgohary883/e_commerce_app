@@ -26,6 +26,8 @@ abstract class AuthDataSource {
 
   Future<bool> hasVerifiedSession();
 
+  AuthUser? get currentUser;
+
   String? get currentUserDisplayName;
 
   Future<void> logout();

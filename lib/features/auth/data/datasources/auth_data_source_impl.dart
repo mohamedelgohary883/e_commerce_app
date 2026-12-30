@@ -149,20 +149,23 @@ class AuthDataSourceImpl implements AuthDataSource {
 
   @override
   Future<bool> hasVerifiedSession() async {
-    final user = _firebaseAuth.currentUser;
+    final User? user = _firebaseAuth.currentUser;
     if (user == null) return false;
     try {
       await user.reload();
     } catch (_) {
       // Use the cached session when the refresh cannot reach Firebase.
     }
-    final currentUser = _firebaseAuth.currentUser;
-    return currentUser != null && currentUser.emailVerified;
+    return _firebaseAuth.currentUser?.emailVerified ?? false;
   }
 
   @override
-  String? get currentUserDisplayName => _firebaseAuth.currentUser?.displayName;
+  AuthUser? get currentUser => _firebaseAuth.currentUser == null
+      ? null
+      : _toAuthUser(_firebaseAuth.currentUser!);
 
+  @override
+  String? get currentUserDisplayName => _firebaseAuth.currentUser?.displayName;
   @override
   Future<void> logout() async {
     try {
@@ -192,5 +195,6 @@ class AuthDataSourceImpl implements AuthDataSource {
     email: user.email,
     displayName: user.displayName,
     emailVerified: user.emailVerified,
+    photoUrl: user.photoURL,
   );
 }

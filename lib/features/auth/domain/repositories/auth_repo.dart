@@ -26,6 +26,10 @@ abstract class AuthRepo {
 
   Future<bool> hasVerifiedSession();
 
+  bool get isSignedIn;
+
+  AuthUser? get currentUser;
+
   String? get currentUserDisplayName;
 
   Future<void> logout();

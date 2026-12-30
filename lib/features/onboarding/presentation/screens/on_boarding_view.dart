@@ -18,7 +18,8 @@ class OnboardingView extends StatelessWidget {
       return;
     }
     getIt<LocalStorageService>().setOnboardingSeen();
-    context.go('/sign_in_view');
+    // Browsing is open to guests; sign-in is only prompted for gated actions.
+    context.go('/home_view');
   }
 
   @override
@@ -37,10 +38,7 @@ class OnboardingView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: AppSpacing.welcomeHeaderTopGap),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: BrandMark(),
-              ),
+              const Align(alignment: Alignment.centerLeft, child: BrandMark()),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(

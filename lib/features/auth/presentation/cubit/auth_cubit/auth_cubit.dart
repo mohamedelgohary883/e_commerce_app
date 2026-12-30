@@ -1,5 +1,6 @@
 import 'package:e_commerce_app/core/errors/failure.dart';
 import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
+import 'package:e_commerce_app/features/auth/presentation/session/auth_session.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'auth_state.dart';
@@ -20,15 +21,21 @@ class AuthCubit extends Cubit<AuthState> {
       email: email.trim(),
       password: password,
     );
-    result.fold((failure) {
-      if (failure is EmailNotVerifiedFailure) {
-        _pendingVerificationEmail = email.trim();
-        _pendingVerificationPassword = password;
-        emit(AuthFailure(failure.errMessage, isEmailNotVerified: true));
-      } else {
-        emit(AuthFailure(failure.errMessage));
-      }
-    }, (_) => emit(const AuthSignedIn()));
+    result.fold(
+      (failure) {
+        if (failure is EmailNotVerifiedFailure) {
+          _pendingVerificationEmail = email.trim();
+          _pendingVerificationPassword = password;
+          emit(AuthFailure(failure.errMessage, isEmailNotVerified: true));
+        } else {
+          emit(AuthFailure(failure.errMessage));
+        }
+      },
+      (_) {
+        AuthSession.instance.refresh();
+        emit(const AuthSignedIn());
+      },
+    );
   }
 
   Future<void> signUp({
@@ -57,13 +64,19 @@ class AuthCubit extends Cubit<AuthState> {
     _clearPendingVerification();
 
     final result = await authRepo.signInWithGoogle();
-    result.fold((failure) {
-      if (failure is GoogleSignInCanceledFailure) {
-        emit(const AuthInitial());
-      } else {
-        emit(AuthFailure(failure.errMessage));
-      }
-    }, (_) => emit(const AuthSignedIn()));
+    result.fold(
+      (failure) {
+        if (failure is GoogleSignInCanceledFailure) {
+          emit(const AuthInitial());
+        } else {
+          emit(AuthFailure(failure.errMessage));
+        }
+      },
+      (_) {
+        AuthSession.instance.refresh();
+        emit(const AuthSignedIn());
+      },
+    );
   }
 
   Future<void> sendPasswordResetEmail({required String email}) async {
@@ -105,6 +118,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> logout() async {
     await authRepo.logout();
+    AuthSession.instance.refresh();
     _clearPendingVerification();
     emit(const AuthInitial());
   }

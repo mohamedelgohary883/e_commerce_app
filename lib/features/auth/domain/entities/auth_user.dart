@@ -4,10 +4,12 @@ class AuthUser {
     required this.email,
     required this.displayName,
     required this.emailVerified,
+    this.photoUrl,
   });
 
   final String uid;
   final String? email;
   final String? displayName;
   final bool emailVerified;
+  final String? photoUrl;
 }

@@ -2,6 +2,7 @@ import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:e_commerce_app/core/storage/local_storage_service.dart';
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
+import 'package:e_commerce_app/features/auth/presentation/session/auth_session.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/brand_mark.dart';
@@ -34,13 +35,11 @@ class _SplashViewState extends State<SplashView> {
       return;
     }
 
-    final hasVerifiedSession = await getIt<AuthRepo>().hasVerifiedSession();
+    // Verified users land signed in; everyone else browses as a guest.
+    await getIt<AuthRepo>().hasVerifiedSession();
     if (!mounted) return;
-    if (hasVerifiedSession) {
-      context.go('/home_view');
-    } else {
-      context.go('/sign_in_view');
-    }
+    AuthSession.instance.refresh();
+    context.go('/home_view');
   }
 
   @override

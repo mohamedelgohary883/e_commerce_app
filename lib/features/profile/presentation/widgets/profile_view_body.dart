@@ -18,6 +18,7 @@ class ProfileViewBody extends StatelessWidget {
     required this.email,
     required this.photoUrl,
     required this.onSignIn,
+    required this.onOrders,
     required this.onSignOut,
   });
 
@@ -26,6 +27,7 @@ class ProfileViewBody extends StatelessWidget {
   final String? email;
   final String? photoUrl;
   final VoidCallback onSignIn;
+  final VoidCallback onOrders;
   final Future<void> Function() onSignOut;
 
   Future<void> _confirmSignOut(BuildContext context) async {
@@ -77,7 +79,7 @@ class ProfileViewBody extends StatelessWidget {
                   ProfileMenuRow(
                     icon: Icons.shopping_bag_outlined,
                     label: 'Orders',
-                    onTap: () => _showComingSoon(context),
+                    onTap: onOrders,
                   ),
                   ProfileMenuRow(
                     icon: Icons.notifications_none_outlined,

@@ -2,6 +2,8 @@ import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/shopora_empty_state.dart';
+import 'package:e_commerce_app/features/auth/presentation/session/auth_gate.dart';
+import 'package:e_commerce_app/features/auth/presentation/session/auth_session.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_product_grid.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/home_product_states.dart';
@@ -30,8 +32,10 @@ class FavoritesViewBody extends StatelessWidget {
       color: AppColors.ivory,
       child: SafeArea(
         bottom: false,
-        child: BlocBuilder<FavoritesCubit, FavoritesState>(
-          builder: (context, favorites) {
+        child: ValueListenableBuilder<bool>(
+          valueListenable: AuthSession.instance.signedIn,
+          builder: (context, _, _) {
+            final bool signedIn = isSignedIn();
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -45,9 +49,15 @@ class FavoritesViewBody extends StatelessWidget {
                   child: Text('Favorites', style: AppTextStyles.screenHeading),
                 ),
                 Expanded(
-                  child: favorites.isEmpty
-                      ? _emptyFavoritesState(context)
-                      : _FavoritesGrid(favorites: favorites),
+                  child: !signedIn
+                      ? _guestFavoritesState(context)
+                      : BlocBuilder<FavoritesCubit, FavoritesState>(
+                          builder: (context, favorites) {
+                            return favorites.isEmpty
+                                ? _emptyFavoritesState(context)
+                                : _FavoritesGrid(favorites: favorites);
+                          },
+                        ),
                 ),
               ],
             );
@@ -56,6 +66,17 @@ class FavoritesViewBody extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _guestFavoritesState(BuildContext context) {
+  return ShoporaEmptyState(
+    icon: Icons.favorite_border,
+    title: 'Sign in to see favorites',
+    message:
+        'Favorites are saved on this device. Sign in to save pieces you love.',
+    actionLabel: 'Sign In',
+    onAction: () => openSignIn(context),
+  );
 }
 
 class _FavoritesGrid extends StatelessWidget {

@@ -6,9 +6,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class SignInView extends StatefulWidget {
-  const SignInView({super.key, this.initialEmail});
+  const SignInView({super.key, this.initialEmail, this.returnToLocation});
 
   final String? initialEmail;
+  final String? returnToLocation;
 
   @override
   State<SignInView> createState() => _SignInViewState();
@@ -33,6 +34,19 @@ class _SignInViewState extends State<SignInView> {
     super.dispose();
   }
 
+  void _finishSignIn() {
+    final String? returnTo = widget.returnToLocation;
+    if (context.canPop()) {
+      context.pop();
+    } else if (returnTo != null &&
+        returnTo.isNotEmpty &&
+        !returnTo.startsWith('/sign_in_view')) {
+      context.go(returnTo);
+    } else {
+      context.go('/home_view');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -40,7 +54,7 @@ class _SignInViewState extends State<SignInView> {
       child: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthSignedIn) {
-            context.go('/home_view');
+            _finishSignIn();
           }
         },
         builder: (context, state) {
@@ -73,6 +87,7 @@ class _SignInViewState extends State<SignInView> {
             showResendVerification:
                 failure?.isEmailNotVerified == true ||
                 state is VerificationEmailResent,
+            returnToLocation: widget.returnToLocation,
           );
         },
       ),

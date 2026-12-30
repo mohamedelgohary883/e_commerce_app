@@ -1,14 +1,26 @@
+import 'package:e_commerce_app/app/di/injection.dart';
 import 'package:e_commerce_app/core/theme/app_theme.dart';
+import 'package:e_commerce_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:e_commerce_app/features/cart/presentation/screens/cart_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../helpers/fake_auth_repo.dart';
 import '../../../../helpers/fake_local_storage.dart';
 
 void main() {
-  testWidgets('cart empty state renders Browse products', (
+  setUp(() async {
+    await getIt.reset();
+    getIt.registerSingleton<AuthRepo>(FakeAuthRepo(signedIn: true));
+  });
+
+  tearDown(() async {
+    await getIt.reset();
+  });
+
+  testWidgets('cart empty state renders Browse products when signed in', (
     WidgetTester tester,
   ) async {
     final FakeLocalStorageService storage = FakeLocalStorageService();
