@@ -10,11 +10,13 @@ class ProfileMenuRow extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.showDot = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final bool showDot;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +47,17 @@ class ProfileMenuRow extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (showDot) ...[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: AppColors.pine,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 Icon(
                   Icons.chevron_right_rounded,
                   size: AppSizes.profileMenuIconSize,

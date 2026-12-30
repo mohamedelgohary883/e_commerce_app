@@ -8,6 +8,7 @@ import 'package:e_commerce_app/features/catalog/presentation/cubit/product_detai
 import 'package:e_commerce_app/features/catalog/presentation/screens/home_view.dart';
 import 'package:e_commerce_app/features/catalog/presentation/screens/product_details_view.dart';
 import 'package:e_commerce_app/features/favorites/presentation/screens/favorites_view.dart';
+import 'package:e_commerce_app/features/notifications/presentation/screens/notifications_view.dart';
 import 'package:e_commerce_app/features/onboarding/presentation/screens/on_boarding_view.dart';
 import 'package:e_commerce_app/features/onboarding/presentation/screens/splash_view.dart';
 import 'package:e_commerce_app/features/orders/presentation/screens/checkout_view.dart';
@@ -63,6 +64,10 @@ class AppRouter {
         path: '/order_success/:id',
         builder: (context, state) =>
             OrderSuccessView(orderId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (context, state) => const NotificationsView(),
       ),
       GoRoute(
         path: '/product_details_view/:id',

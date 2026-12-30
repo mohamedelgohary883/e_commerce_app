@@ -15,6 +15,7 @@ import 'package:e_commerce_app/features/catalog/domain/repositories/product_repo
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_details_cubit/product_details_cubit.dart';
 import 'package:e_commerce_app/features/favorites/presentation/cubit/favorites_cubit/favorites_cubit.dart';
+import 'package:e_commerce_app/features/notifications/presentation/cubit/notifications_cubit/notifications_cubit.dart';
 import 'package:e_commerce_app/features/orders/presentation/cubit/orders_cubit/orders_cubit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
@@ -59,4 +60,7 @@ Future<void> init() async {
   getIt.registerSingleton<CartCubit>(CartCubit(getIt()));
   getIt.registerSingleton<FavoritesCubit>(FavoritesCubit(getIt()));
   getIt.registerLazySingleton<OrdersCubit>(() => OrdersCubit(getIt()));
+  getIt.registerLazySingleton<NotificationsCubit>(
+    () => NotificationsCubit(getIt()),
+  );
 }

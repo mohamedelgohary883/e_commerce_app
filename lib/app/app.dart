@@ -5,6 +5,7 @@ import 'package:e_commerce_app/core/theme/app_theme.dart';
 import 'package:e_commerce_app/core/theme/theme_controller.dart';
 import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_cubit.dart';
 import 'package:e_commerce_app/features/favorites/presentation/cubit/favorites_cubit/favorites_cubit.dart';
+import 'package:e_commerce_app/features/notifications/presentation/cubit/notifications_cubit/notifications_cubit.dart';
 import 'package:e_commerce_app/features/orders/presentation/cubit/orders_cubit/orders_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,6 +65,7 @@ class _ECommerceAppState extends State<ECommerceApp> {
         BlocProvider(create: (context) => getIt<CartCubit>()),
         BlocProvider(create: (context) => getIt<FavoritesCubit>()),
         BlocProvider(create: (context) => getIt<OrdersCubit>()),
+        BlocProvider(create: (context) => getIt<NotificationsCubit>()),
       ],
       child: MaterialApp.router(
         key: ValueKey<bool>(isDark),

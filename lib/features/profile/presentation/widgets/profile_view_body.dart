@@ -2,7 +2,6 @@ import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
-import 'package:e_commerce_app/core/widgets/shopora_toast.dart';
 import 'package:e_commerce_app/features/profile/presentation/widgets/profile_menu_card.dart';
 import 'package:e_commerce_app/features/profile/presentation/widgets/profile_menu_row.dart';
 import 'package:e_commerce_app/features/profile/presentation/widgets/profile_user_card.dart';
@@ -19,6 +18,8 @@ class ProfileViewBody extends StatelessWidget {
     required this.photoUrl,
     required this.onSignIn,
     required this.onOrders,
+    required this.onNotifications,
+    required this.hasUnreadNotifications,
     required this.onSignOut,
   });
 
@@ -28,6 +29,8 @@ class ProfileViewBody extends StatelessWidget {
   final String? photoUrl;
   final VoidCallback onSignIn;
   final VoidCallback onOrders;
+  final VoidCallback onNotifications;
+  final bool hasUnreadNotifications;
   final Future<void> Function() onSignOut;
 
   Future<void> _confirmSignOut(BuildContext context) async {
@@ -35,10 +38,6 @@ class ProfileViewBody extends StatelessWidget {
     if (confirmed == true && context.mounted) {
       await onSignOut();
     }
-  }
-
-  void _showComingSoon(BuildContext context) {
-    showShoporaToast(context, 'Coming soon');
   }
 
   @override
@@ -84,7 +83,8 @@ class ProfileViewBody extends StatelessWidget {
                   ProfileMenuRow(
                     icon: Icons.notifications_none_outlined,
                     label: 'Notifications',
-                    onTap: () => _showComingSoon(context),
+                    showDot: hasUnreadNotifications,
+                    onTap: onNotifications,
                   ),
                   if (isSignedIn)
                     ProfileMenuRow(

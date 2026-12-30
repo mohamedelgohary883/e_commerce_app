@@ -7,6 +7,7 @@ import 'package:e_commerce_app/features/cart/presentation/cubit/cart_cubit/cart_
 import 'package:e_commerce_app/features/cart/presentation/screens/cart_view.dart';
 import 'package:e_commerce_app/features/favorites/presentation/cubit/favorites_cubit/favorites_cubit.dart';
 import 'package:e_commerce_app/features/favorites/presentation/widgets/favorites_view_body.dart';
+import 'package:e_commerce_app/features/notifications/presentation/cubit/notifications_cubit/notifications_cubit.dart';
 import 'package:e_commerce_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -76,8 +77,15 @@ void main() {
   testWidgets('guest profile shows Guest shopper, Sign In, and no Log out', (
     WidgetTester tester,
   ) async {
+    final FakeLocalStorageService storage = FakeLocalStorageService();
     await tester.pumpWidget(
-      MaterialApp(theme: AppTheme.light, home: const ProfileView()),
+      MaterialApp(
+        theme: AppTheme.light,
+        home: BlocProvider<NotificationsCubit>(
+          create: (_) => NotificationsCubit(storage),
+          child: const ProfileView(),
+        ),
+      ),
     );
     await tester.pump();
 

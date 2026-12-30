@@ -6,6 +6,7 @@ class FakeLocalStorageService implements LocalStorageService {
     this.cartSnapshot,
     this.darkMode = false,
     this.ordersSnapshot,
+    this.notificationsSnapshot,
   });
 
   bool onboardingSeen = false;
@@ -13,10 +14,12 @@ class FakeLocalStorageService implements LocalStorageService {
   String? cartSnapshot;
   bool darkMode;
   String? ordersSnapshot;
+  String? notificationsSnapshot;
   int favoriteWrites = 0;
   int cartWrites = 0;
   int darkModeWrites = 0;
   int orderWrites = 0;
+  int notificationWrites = 0;
 
   @override
   bool isOnboardingSeen() => onboardingSeen;
@@ -60,5 +63,14 @@ class FakeLocalStorageService implements LocalStorageService {
   Future<void> setOrdersSnapshot(String snapshot) async {
     ordersSnapshot = snapshot;
     orderWrites++;
+  }
+
+  @override
+  String? getNotificationsSnapshot() => notificationsSnapshot;
+
+  @override
+  Future<void> setNotificationsSnapshot(String snapshot) async {
+    notificationsSnapshot = snapshot;
+    notificationWrites++;
   }
 }
