@@ -40,6 +40,15 @@ String mapFirebaseAuthError(FirebaseAuthException exception) {
     case 'requires-recent-login':
     case 'auth/requires-recent-login':
       return 'Please sign in again to complete this action.';
+    case 'popup-blocked':
+    case 'auth/popup-blocked':
+      return 'Your browser blocked the Google sign-in popup. Allow popups and try again.';
+    case 'unauthorized-domain':
+    case 'auth/unauthorized-domain':
+      return 'Google sign-in is not allowed on this domain yet.';
+    case 'web-context-canceled':
+    case 'auth/web-context-canceled':
+      return 'Google sign-in was cancelled.';
     default:
       return 'Something went wrong. Please try again.';
   }

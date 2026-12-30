@@ -1,5 +1,6 @@
 import 'package:e_commerce_app/core/errors/failure.dart';
 import 'package:e_commerce_app/features/auth/data/datasources/auth_data_source.dart';
+import 'package:e_commerce_app/features/auth/data/datasources/google_sign_in_service.dart';
 import 'package:e_commerce_app/features/auth/data/firebase_auth_error_mapper.dart';
 import 'package:e_commerce_app/features/auth/domain/entities/auth_user.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -67,41 +68,11 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<Either<Failure, AuthUser>> signInWithGoogle() async {
-    try {
-      final account = await _googleSignIn.authenticate();
-      final idToken = account.authentication.idToken;
-      if (idToken == null) {
-        return const Left(
-          AuthServiceFailure(
-            'Google sign-in did not return a token. Please try again.',
-          ),
-        );
-      }
-      final credential = GoogleAuthProvider.credential(idToken: idToken);
-      final user = (await _firebaseAuth.signInWithCredential(credential)).user;
-      if (user == null) {
-        return const Left(
-          AuthServiceFailure(
-            'Unable to sign in with Google. Please try again.',
-          ),
-        );
-      }
-      return Right(_toAuthUser(user));
-    } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) {
-        return const Left(GoogleSignInCanceledFailure());
-      }
-      return const Left(
-        AuthServiceFailure('Google sign-in failed. Please try again.'),
-      );
-    } on FirebaseAuthException catch (e) {
-      return Left(AuthServiceFailure(mapFirebaseAuthError(e)));
-    } catch (_) {
-      return const Left(
-        AuthServiceFailure('Something went wrong. Please try again.'),
-      );
-    }
+  Future<Either<Failure, AuthUser>> signInWithGoogle() {
+    return signInWithGoogleService(
+      firebaseAuth: _firebaseAuth,
+      googleSignIn: _googleSignIn,
+    );
   }
 
   @override
@@ -168,11 +139,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   String? get currentUserDisplayName => _firebaseAuth.currentUser?.displayName;
   @override
   Future<void> logout() async {
-    try {
-      await _googleSignIn.signOut();
-    } catch (_) {
-      // Firebase sign-out below must still run if Google sign-out fails.
-    }
+    await signOutGoogleService(_googleSignIn);
     await _firebaseAuth.signOut();
   }
 
