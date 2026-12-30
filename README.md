@@ -160,10 +160,9 @@ flutter test      # 37 tests: auth mapper, password policy, Cubits, cart codec, 
 
 ## Demo
 
-> **Placeholder links** — the demo APK and hosted web build are not published yet, so these links are intentionally marked as placeholders.
 
-- **Demo APK:** `Placeholder — hosted APK link to be added`
-- **Web demo:** `Placeholder — deployed web link to be added`
+- **Demo APK:** [shopora-1.0.0.apk](https://drive.google.com/file/d/15S-kfwolv4fpfu_ZyfrsIiw1QOkkvzEt/view?usp=drivesdk)
+- **Web demo:** [shopora-mohamed-85ba.vercel.app](https://shopora-mohamed-85ba.vercel.app/)
 
 A local release build can be produced with the commands above. The release APK was installed on a Pixel 7 emulator and verified in the Android launcher (label **Shopora**, adaptive icon) and through first-launch onboarding → sign-in:
 
