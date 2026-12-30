@@ -5,6 +5,7 @@ class ProductModel {
   String? arabicName;
   String? description;
   String? coverPictureUrl;
+  List<String> productPictures;
 
   double? price;
   double rating;
@@ -20,7 +21,8 @@ class ProductModel {
     this.name,
     this.arabicName,
     this.description,
-    this.coverPictureUrl,
+    String? coverPictureUrl,
+    List<String> productPictures = const [],
     this.price,
     this.rating = 0,
     this.reviewsCount = 0,
@@ -28,7 +30,11 @@ class ProductModel {
     this.stock = 0,
     this.color,
     this.categories = const [],
-  });
+  }) : coverPictureUrl = coverPictureUrl,
+       productPictures = resolveProductPictures(
+         productPictures,
+         coverPictureUrl,
+       );
 
   factory ProductModel.fromJson(Map<String, dynamic> json) => ProductModel(
     id: json['id'] as String?,
@@ -37,6 +43,7 @@ class ProductModel {
     arabicName: json['arabicName'] as String?,
     description: json['description'] as String?,
     coverPictureUrl: json['coverPictureUrl'] as String?,
+    productPictures: _parseProductPictures(json['productPictures']),
     price: _toDouble(json['price']),
     rating: _toDouble(json['rating']) ?? 0,
     reviewsCount: _toInt(json['reviewsCount']) ?? 0,
@@ -53,6 +60,7 @@ class ProductModel {
     'arabicName': arabicName,
     'description': description,
     'coverPictureUrl': coverPictureUrl,
+    'productPictures': productPictures,
     'price': price,
     'rating': rating,
     'reviewsCount': reviewsCount,
@@ -61,6 +69,31 @@ class ProductModel {
     'color': color,
     'categories': categories,
   };
+}
+
+/// Normalizes gallery URLs: dedupe, keep order, prepend cover if absent, and
+/// fall back to the cover when no pictures are provided.
+List<String> resolveProductPictures(
+  List<String> pictures,
+  String? coverPictureUrl,
+) {
+  final String cover = coverPictureUrl?.trim() ?? '';
+  final List<String> resolved = <String>[];
+  for (final String raw in pictures) {
+    final String url = raw.trim();
+    if (url.isEmpty || resolved.contains(url)) continue;
+    resolved.add(url);
+  }
+  if (cover.isNotEmpty && !resolved.contains(cover)) {
+    resolved.insert(0, cover);
+  }
+  if (resolved.isEmpty) return const <String>[];
+  return List<String>.unmodifiable(resolved);
+}
+
+List<String> _parseProductPictures(dynamic value) {
+  if (value is! List) return const <String>[];
+  return value.whereType<String>().toList(growable: false);
 }
 
 double? _toDouble(dynamic value) {

@@ -114,6 +114,9 @@ abstract final class AppSpacing {
   static const double detailBottomBarVerticalPadding = 16;
   static const double detailBottomBarGap = 12;
   static const double detailQuantityValueMinWidth = 20;
+  static const double detailGalleryDotsInset = 10;
+  static const double detailRelatedTopGap = 20;
+  static const double relatedCardGap = 12;
 }
 
 /// Shopora design-system corner-radius tokens.
@@ -172,6 +175,9 @@ abstract final class AppSizes {
 
   /// Fits two 19.25dp product-name lines, a 21dp price line, and 20dp padding.
   static const double productCardTextAreaHeight = 79.5;
+  static const double relatedCardWidth = 156;
+  static const double relatedCardHeight = 210;
+  static const double notificationIconSize = 40;
   static const double productHeartIconSize = 22;
   static const double productAddIconSize = 14;
   static const double cartThumbnail = 66;

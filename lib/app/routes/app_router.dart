@@ -3,6 +3,7 @@ import 'package:e_commerce_app/app/routes/main_shell.dart';
 import 'package:e_commerce_app/features/auth/presentation/screens/sign_in_view.dart';
 import 'package:e_commerce_app/features/auth/presentation/screens/sign_up_view.dart';
 import 'package:e_commerce_app/features/cart/presentation/screens/cart_view.dart';
+import 'package:e_commerce_app/features/catalog/presentation/cubit/product_cubit/product_cubit.dart';
 import 'package:e_commerce_app/features/catalog/presentation/cubit/product_details_cubit/product_details_cubit.dart';
 import 'package:e_commerce_app/features/catalog/presentation/screens/home_view.dart';
 import 'package:e_commerce_app/features/catalog/presentation/screens/product_details_view.dart';
@@ -67,9 +68,14 @@ class AppRouter {
         path: '/product_details_view/:id',
         builder: (context, state) {
           final id = state.pathParameters['id']!;
-          return BlocProvider<ProductDetailsCubit>(
-            create: (context) =>
-                getIt<ProductDetailsCubit>()..getProductDetails(id),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider<ProductCubit>.value(value: getIt<ProductCubit>()),
+              BlocProvider<ProductDetailsCubit>(
+                create: (context) =>
+                    getIt<ProductDetailsCubit>()..getProductDetails(id),
+              ),
+            ],
             child: ProductDetailsView(productId: id),
           );
         },

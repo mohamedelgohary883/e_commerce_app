@@ -8,6 +8,7 @@ import 'package:e_commerce_app/features/catalog/presentation/widgets/product_det
 import 'package:e_commerce_app/features/catalog/presentation/widgets/product_details_image_header.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/product_details_info.dart';
 import 'package:e_commerce_app/features/catalog/presentation/widgets/product_details_top_bar.dart';
+import 'package:e_commerce_app/features/catalog/presentation/widgets/related_products_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -116,6 +117,7 @@ class _ProductDetailsViewBodyState extends State<ProductDetailsViewBody> {
               ProductDetailsImageHeader(productModel: product),
               const SizedBox(height: AppSpacing.detailImageToInfoGap),
               ProductDetailsInfo(productModel: product),
+              RelatedProductsSection(product: product),
             ],
           ),
         ),

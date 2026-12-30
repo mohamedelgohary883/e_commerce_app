@@ -11,6 +11,10 @@ void main() {
         'arabicName': 'حقيبة جلدية',
         'description': 'Full grain leather tote',
         'coverPictureUrl': 'https://example.com/tote.jpg',
+        'productPictures': <String>[
+          'https://example.com/tote-side.jpg',
+          'https://example.com/tote-back.jpg',
+        ],
         'price': 129.5,
         'rating': 4.7,
         'reviewsCount': 12,
@@ -26,6 +30,11 @@ void main() {
       expect(product.arabicName, 'حقيبة جلدية');
       expect(product.description, 'Full grain leather tote');
       expect(product.coverPictureUrl, 'https://example.com/tote.jpg');
+      expect(product.productPictures, <String>[
+        'https://example.com/tote.jpg',
+        'https://example.com/tote-side.jpg',
+        'https://example.com/tote-back.jpg',
+      ]);
       expect(product.price, 129.5);
       expect(product.rating, 4.7);
       expect(product.reviewsCount, 12);
@@ -47,6 +56,7 @@ void main() {
       expect(product.arabicName, isNull);
       expect(product.description, isNull);
       expect(product.coverPictureUrl, isNull);
+      expect(product.productPictures, isEmpty);
       expect(product.price, isNull);
       expect(product.rating, 0);
       expect(product.reviewsCount, 0);
