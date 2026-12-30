@@ -9,6 +9,7 @@ class CustomTextFormField extends StatefulWidget {
     required this.text,
     this.label,
     this.hint,
+    this.hintStyle,
     this.validator,
     this.fieldKey,
     this.isPassword = false,
@@ -25,6 +26,9 @@ class CustomTextFormField extends StatefulWidget {
 
   /// Optional placeholder distinct from [label]; falls back to [text].
   final String? hint;
+
+  /// Optional override for the placeholder text color/style.
+  final TextStyle? hintStyle;
 
   final String? Function(String?)? validator;
   final GlobalKey<FormFieldState<String>>? fieldKey;
@@ -47,6 +51,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       controller: widget._controller,
       decoration: InputDecoration(
         hintText: widget.hint ?? widget.text,
+        hintStyle: widget.hintStyle,
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: Icon(

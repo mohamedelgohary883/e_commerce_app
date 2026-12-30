@@ -9,6 +9,10 @@ import 'package:e_commerce_app/features/catalog/presentation/screens/product_det
 import 'package:e_commerce_app/features/favorites/presentation/screens/favorites_view.dart';
 import 'package:e_commerce_app/features/onboarding/presentation/screens/on_boarding_view.dart';
 import 'package:e_commerce_app/features/onboarding/presentation/screens/splash_view.dart';
+import 'package:e_commerce_app/features/orders/presentation/screens/checkout_view.dart';
+import 'package:e_commerce_app/features/orders/presentation/screens/order_details_view.dart';
+import 'package:e_commerce_app/features/orders/presentation/screens/order_success_view.dart';
+import 'package:e_commerce_app/features/orders/presentation/screens/orders_view.dart';
 import 'package:e_commerce_app/features/profile/presentation/screens/profile_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -29,15 +33,35 @@ class AppRouter {
       GoRoute(
         path: '/',
         builder: (context, state) {
-          return const SignUpView();
+          return SignUpView(
+            returnToLocation: state.uri.queryParameters['from'],
+          );
         },
       ),
       GoRoute(
         path: '/sign_in_view',
         builder: (context, state) {
           final email = state.extra is String ? state.extra as String : null;
-          return SignInView(initialEmail: email);
+          return SignInView(
+            initialEmail: email,
+            returnToLocation: state.uri.queryParameters['from'],
+          );
         },
+      ),
+      GoRoute(
+        path: '/checkout',
+        builder: (context, state) => const CheckoutView(),
+      ),
+      GoRoute(path: '/orders', builder: (context, state) => const OrdersView()),
+      GoRoute(
+        path: '/orders/:id',
+        builder: (context, state) =>
+            OrderDetailsView(orderId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/order_success/:id',
+        builder: (context, state) =>
+            OrderSuccessView(orderId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/product_details_view/:id',
