@@ -4,10 +4,12 @@ import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
 import 'package:e_commerce_app/core/widgets/shopora_page_header.dart';
 import 'package:e_commerce_app/features/orders/domain/order_model.dart';
+import 'package:e_commerce_app/features/orders/domain/order_status.dart';
 import 'package:e_commerce_app/features/orders/presentation/cubit/orders_cubit/orders_cubit.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/order_delivery_card.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/order_meta_card.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/order_section_label.dart';
+import 'package:e_commerce_app/features/orders/presentation/widgets/order_status_timeline.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/order_summary_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -65,6 +67,10 @@ class OrderDetailsView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           OrderMetaCard(order: order),
+                          const OrderSectionLabel('Order status'),
+                          OrderStatusTimeline(
+                            status: deriveOrderStatus(order.createdAt),
+                          ),
                           const OrderSectionLabel('Items'),
                           OrderSummaryCard(
                             items: order.items,

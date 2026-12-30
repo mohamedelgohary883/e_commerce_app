@@ -2,6 +2,7 @@ import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/features/orders/domain/order_model.dart';
+import 'package:e_commerce_app/features/orders/domain/order_status.dart';
 import 'package:e_commerce_app/features/orders/presentation/order_formatters.dart';
 import 'package:e_commerce_app/features/orders/presentation/widgets/order_status_chip.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class OrderCard extends StatelessWidget {
                 children: [
                   Expanded(child: Text(order.id, style: AppTextStyles.label)),
                   const SizedBox(width: 8),
-                  OrderStatusChip(status: order.status),
+                  OrderStatusChip(status: deriveOrderStatus(order.createdAt)),
                 ],
               ),
               const SizedBox(height: 6),
