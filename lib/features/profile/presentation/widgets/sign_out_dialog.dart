@@ -19,7 +19,7 @@ Future<bool?> showSignOutDialog(BuildContext context) {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadii.card),
-        side: const BorderSide(
+        side: BorderSide(
           color: AppColors.line,
           width: AppSizes.borderWidth,
         ),

@@ -1,26 +1,31 @@
 import 'package:e_commerce_app/core/theme/app_colors.dart';
 import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
+import 'package:e_commerce_app/core/widgets/custom_button.dart';
 import 'package:e_commerce_app/core/widgets/shopora_toast.dart';
+import 'package:e_commerce_app/features/profile/presentation/widgets/profile_menu_card.dart';
 import 'package:e_commerce_app/features/profile/presentation/widgets/profile_menu_row.dart';
-import 'package:e_commerce_app/features/profile/presentation/widgets/profile_sign_out_button.dart';
 import 'package:e_commerce_app/features/profile/presentation/widgets/profile_user_card.dart';
 import 'package:e_commerce_app/features/profile/presentation/widgets/sign_out_dialog.dart';
 import 'package:flutter/material.dart';
 
-/// Profile content: user card, deferred account rows, sign-out control.
+/// Profile content: identity card, guest sign-in, menu rows, sign-out flow.
 class ProfileViewBody extends StatelessWidget {
   const ProfileViewBody({
     super.key,
+    required this.isSignedIn,
     required this.displayName,
     required this.email,
     required this.photoUrl,
+    required this.onSignIn,
     required this.onSignOut,
   });
 
+  final bool isSignedIn;
   final String? displayName;
   final String? email;
   final String? photoUrl;
+  final VoidCallback onSignIn;
   final Future<void> Function() onSignOut;
 
   Future<void> _confirmSignOut(BuildContext context) async {
@@ -50,33 +55,43 @@ class ProfileViewBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Profile', style: AppTextStyles.screenHeading),
+              Text('Your profile', style: AppTextStyles.screenHeading),
               const SizedBox(height: AppSpacing.pageHeadingGap),
               ProfileUserCard(
+                isSignedIn: isSignedIn,
                 displayName: displayName,
                 email: email,
                 photoUrl: photoUrl,
               ),
+              if (!isSignedIn) ...[
+                const SizedBox(height: AppSpacing.profileSignInTopGap),
+                CustomButton(
+                  onPressed: onSignIn,
+                  text: 'Sign In',
+                  trailingIcon: Icons.arrow_forward,
+                ),
+              ],
               const SizedBox(height: AppSpacing.profileSectionGap),
-              ProfileMenuRow(
-                icon: Icons.shopping_bag_outlined,
-                label: 'Orders',
-                onTap: () => _showComingSoon(context),
+              ProfileMenuCard(
+                rows: [
+                  ProfileMenuRow(
+                    icon: Icons.shopping_bag_outlined,
+                    label: 'Orders',
+                    onTap: () => _showComingSoon(context),
+                  ),
+                  ProfileMenuRow(
+                    icon: Icons.notifications_none_outlined,
+                    label: 'Notifications',
+                    onTap: () => _showComingSoon(context),
+                  ),
+                  if (isSignedIn)
+                    ProfileMenuRow(
+                      icon: Icons.logout_rounded,
+                      label: 'Log out',
+                      onTap: () => _confirmSignOut(context),
+                    ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.profileMenuRowGap),
-              ProfileMenuRow(
-                icon: Icons.location_on_outlined,
-                label: 'Addresses',
-                onTap: () => _showComingSoon(context),
-              ),
-              const SizedBox(height: AppSpacing.profileMenuRowGap),
-              ProfileMenuRow(
-                icon: Icons.notifications_none_outlined,
-                label: 'Notifications',
-                onTap: () => _showComingSoon(context),
-              ),
-              const SizedBox(height: AppSpacing.signOutTopGap),
-              ProfileSignOutButton(onPressed: () => _confirmSignOut(context)),
             ],
           ),
         ),

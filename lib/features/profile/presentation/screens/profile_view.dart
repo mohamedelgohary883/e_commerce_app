@@ -17,9 +17,11 @@ class ProfileView extends StatelessWidget {
       create: (context) => getIt<AuthCubit>(),
       child: Builder(
         builder: (context) => ProfileViewBody(
+          isSignedIn: user != null,
           displayName: user?.displayName,
           email: user?.email,
           photoUrl: user?.photoURL,
+          onSignIn: () => context.push('/sign_in_view'),
           onSignOut: () async {
             await context.read<AuthCubit>().logout();
             if (context.mounted) context.go('/sign_in_view');

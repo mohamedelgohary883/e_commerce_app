@@ -13,7 +13,8 @@ abstract final class AppSpacing {
   static const double categoryChipHorizontalPadding = 16;
   static const double brandMarkGap = 10;
   static const double buttonTrailingIconGap = 8;
-  static const double welcomeImageTopGap = 16;
+  static const double welcomeHeaderTopGap = 8;
+  static const double welcomeImageTopGap = 24;
   static const double welcomeEyebrowTopGap = 20;
   static const double welcomeHeadingTopGap = 4;
   static const double welcomeSubtitleTopGap = 12;
@@ -85,13 +86,14 @@ abstract final class AppSpacing {
   static const double emptyMessageGap = 8;
   static const double emptyActionGap = 20;
   static const double profileSectionGap = 20;
-  static const double profileCardPadding = 14;
-  static const double profileAvatarSize = 52;
+  static const double profileCardPadding = 16;
+  static const double profileAvatarSize = 56;
   static const double profileAvatarGap = 14;
   static const double profileMenuRowHeight = 56;
   static const double profileMenuRowGap = 10;
   static const double profileMenuHorizontalPadding = 14;
   static const double profileMenuIconGap = 12;
+  static const double profileSignInTopGap = 16;
   static const double signOutTopGap = 20;
 
   // Product details.
@@ -148,6 +150,7 @@ abstract final class AppSizes {
   static const double brandIconBox = 32;
   static const double searchIconSize = 28;
   static const double profileIconSize = 33;
+  static const double themeToggleIconSize = 22;
   static const double bannerHeight = 134;
   static const double bannerImageWidthFactor = 0.438;
   static const double bannerImageFadeStop = 0.62;

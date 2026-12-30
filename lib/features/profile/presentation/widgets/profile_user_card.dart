@@ -6,35 +6,43 @@ import 'package:flutter/material.dart';
 
 const String _fallbackName = 'Shopora customer';
 
-/// White bordered profile card with Firebase photo or pine initial avatar.
+/// White bordered profile card with photo/initial avatar or guest person icon.
 class ProfileUserCard extends StatelessWidget {
   const ProfileUserCard({
     super.key,
+    required this.isSignedIn,
     required this.displayName,
     required this.email,
     required this.photoUrl,
   });
 
+  final bool isSignedIn;
   final String? displayName;
   final String? email;
   final String? photoUrl;
 
   @override
   Widget build(BuildContext context) {
-    final String name = _resolvedName(displayName);
-    final String resolvedEmail = email?.trim() ?? '';
-    final String resolvedPhoto = photoUrl?.trim() ?? '';
+    final String name = isSignedIn ? _resolvedName(displayName) : 'Guest shopper';
+    final String subtitle = isSignedIn
+        ? (email?.trim() ?? '')
+        : 'Sign in to preview your account.';
+    final String resolvedPhoto = isSignedIn ? (photoUrl?.trim() ?? '') : '';
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.profileCardPadding),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(AppRadii.card),
+        borderRadius: BorderRadius.circular(AppRadii.profile),
         border: Border.all(color: AppColors.line, width: AppSizes.borderWidth),
       ),
       child: Row(
         children: [
-          _ProfileAvatar(name: name, photoUrl: resolvedPhoto),
+          _ProfileAvatar(
+            isSignedIn: isSignedIn,
+            name: name,
+            photoUrl: resolvedPhoto,
+          ),
           const SizedBox(width: AppSpacing.profileAvatarGap),
           Expanded(
             child: Column(
@@ -44,23 +52,23 @@ class ProfileUserCard extends StatelessWidget {
                   name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: AppTextStyles.fontFamilyBody,
-                    fontSize: 15,
+                    fontSize: 16,
                     height: 1.35,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.ink,
                   ),
                 ),
-                if (resolvedEmail.isNotEmpty) ...[
-                  const SizedBox(height: 2),
+                if (subtitle.isNotEmpty) ...[
+                  const SizedBox(height: 3),
                   Text(
-                    resolvedEmail,
-                    maxLines: 1,
+                    subtitle,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: AppTextStyles.fontFamilyBody,
-                      fontSize: 13,
+                      fontSize: 13.5,
                       height: 1.4,
                       color: AppColors.muted,
                     ),
@@ -81,8 +89,13 @@ String _resolvedName(String? displayName) {
 }
 
 class _ProfileAvatar extends StatelessWidget {
-  const _ProfileAvatar({required this.name, required this.photoUrl});
+  const _ProfileAvatar({
+    required this.isSignedIn,
+    required this.name,
+    required this.photoUrl,
+  });
 
+  final bool isSignedIn;
   final String name;
   final String photoUrl;
 
@@ -91,7 +104,9 @@ class _ProfileAvatar extends StatelessWidget {
     return ClipOval(
       child: SizedBox.square(
         dimension: AppSpacing.profileAvatarSize,
-        child: photoUrl.isEmpty
+        child: !isSignedIn
+            ? const _GuestAvatar()
+            : photoUrl.isEmpty
             ? _InitialAvatar(name: name)
             : CachedNetworkImage(
                 imageUrl: photoUrl,
@@ -100,6 +115,22 @@ class _ProfileAvatar extends StatelessWidget {
                 errorWidget: (context, url, error) =>
                     _InitialAvatar(name: name),
               ),
+      ),
+    );
+  }
+}
+
+class _GuestAvatar extends StatelessWidget {
+  const _GuestAvatar();
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: AppColors.mint,
+      child: Icon(
+        Icons.person_outline_rounded,
+        size: 28,
+        color: AppColors.pine,
       ),
     );
   }
@@ -121,7 +152,7 @@ class _InitialAvatar extends StatelessWidget {
       child: Center(
         child: Text(
           initial,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: AppTextStyles.fontFamilyDisplay,
             fontSize: 22,
             fontWeight: FontWeight.w500,

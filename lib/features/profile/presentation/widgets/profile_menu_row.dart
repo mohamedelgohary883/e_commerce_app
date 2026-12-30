@@ -3,7 +3,7 @@ import 'package:e_commerce_app/core/theme/app_spacing.dart';
 import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-/// White bordered 56dp profile row with leading icon and muted chevron.
+/// One profile menu row: leading icon, label, and trailing chevron.
 class ProfileMenuRow extends StatelessWidget {
   const ProfileMenuRow({
     super.key,
@@ -19,15 +19,7 @@ class ProfileMenuRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.card,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(
-          color: AppColors.line,
-          width: AppSizes.borderWidth,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
@@ -44,9 +36,17 @@ class ProfileMenuRow extends StatelessWidget {
                   color: AppColors.pine,
                 ),
                 const SizedBox(width: AppSpacing.profileMenuIconGap),
-                Expanded(child: Text(label, style: AppTextStyles.label)),
-                const Icon(
-                  Icons.chevron_right,
+                Expanded(
+                  child: Text(
+                    label,
+                    style: AppTextStyles.label.copyWith(
+                      color: AppColors.ink,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
                   size: AppSizes.profileMenuIconSize,
                   color: AppColors.muted,
                 ),
