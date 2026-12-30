@@ -4,6 +4,7 @@ import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
 import 'package:e_commerce_app/core/widgets/custom_text_form_field.dart';
 import 'package:e_commerce_app/features/auth/presentation/cubit/auth_cubit/auth_cubit.dart';
+import 'package:e_commerce_app/features/auth/presentation/password_policy.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_footer.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_google_section.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_link_button.dart';
@@ -44,7 +45,8 @@ class SignInViewBody extends StatelessWidget {
     final authCubit = context.read<AuthCubit>();
     return AuthPageShell(
       heading: 'Welcome back',
-      onBack: () => context.go('/onboarding'),
+      onBack: () =>
+          context.canPop() ? context.pop() : context.go('/onboarding'),
       child: Form(
         key: formKey,
         child: Column(
@@ -65,10 +67,8 @@ class SignInViewBody extends StatelessWidget {
               isPassword: true,
               controller: passwordController,
               label: 'Password',
-              text: 'At least 6 characters',
-              validator: (value) => (value == null || value.length < 6)
-                  ? 'Password must be at least 6 characters'
-                  : null,
+              text: PasswordPolicy.signInHint,
+              validator: PasswordPolicy.validateForSignIn,
             ),
             Align(
               alignment: Alignment.centerRight,
@@ -163,7 +163,7 @@ class _StatusMessage extends StatelessWidget {
           AuthLinkButton(
             label: 'Resend verification email',
             onPressed: isLoading ? null : () => onResend(),
-            color: AppColors.emerald,
+            color: AppColors.emeraldText,
             underline: true,
           ),
         const SizedBox(height: AppSpacing.authErrorGap),

@@ -3,6 +3,7 @@ import 'package:e_commerce_app/core/theme/app_text_styles.dart';
 import 'package:e_commerce_app/core/widgets/custom_button.dart';
 import 'package:e_commerce_app/core/widgets/custom_text_form_field.dart';
 import 'package:e_commerce_app/features/auth/presentation/cubit/auth_cubit/auth_cubit.dart';
+import 'package:e_commerce_app/features/auth/presentation/password_policy.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_footer.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_google_section.dart';
 import 'package:e_commerce_app/features/auth/presentation/widgets/auth_page_shell.dart';
@@ -39,7 +40,8 @@ class SignUpViewBody extends StatelessWidget {
     final authCubit = context.read<AuthCubit>();
     return AuthPageShell(
       heading: 'Create an account',
-      onBack: () => context.go('/sign_in_view'),
+      onBack: () =>
+          context.canPop() ? context.pop() : context.go('/sign_in_view'),
       child: Form(
         key: formKey,
         child: Column(
@@ -83,8 +85,8 @@ class SignUpViewBody extends StatelessWidget {
               isPassword: true,
               controller: passwordController,
               label: 'Password',
-              text: 'At least 6 characters',
-              validator: _validatePassword,
+              text: PasswordPolicy.signUpHint,
+              validator: PasswordPolicy.validateForSignUp,
             ),
             const SizedBox(height: AppSpacing.formFieldGap),
             if (errorMessage != null) ...[
@@ -122,26 +124,13 @@ class SignUpViewBody extends StatelessWidget {
             AuthFooter(
               prompt: 'Already have an account?',
               actionLabel: 'Sign in',
-              onPressed: () => context.push('/sign_in_view'),
+              onPressed: () => context.canPop()
+                  ? context.pop()
+                  : context.push('/sign_in_view'),
             ),
           ],
         ),
       ),
     );
-  }
-
-  static String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) return 'Password is required';
-    if (value.length < 8) return 'Password must be at least 8 characters';
-    if (!RegExp(r'[A-Z]').hasMatch(value)) {
-      return 'Password must contain an uppercase letter';
-    }
-    if (!RegExp(r'[a-z]').hasMatch(value)) {
-      return 'Password must contain a lowercase letter';
-    }
-    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
-      return 'Password must contain a special character';
-    }
-    return null;
   }
 }
